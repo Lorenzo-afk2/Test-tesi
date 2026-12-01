@@ -19,7 +19,6 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
 }
 
 /* --- FIX DEFINITIVO E INCANCELLABILE FRECCIA SIDEBAR --- */
-[data-testid="collapsedControl"],
 [data-testid="stSidebarCollapsedControl"] {
     display: flex !important;
     visibility: visible !important;
