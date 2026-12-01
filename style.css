@@ -39,9 +39,8 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 /*  i tre livelli di titoli di streamlit assumono il colore bianco, vengono impostati con un grassetto marcato*/
 
-/* =========================================
-   3. SCHERMATA DI LOGIN
-   ========================================= */
+
+/*  3. SCHERMATA DI LOGIN */
 [data-testid="stForm"] {
     background-color: #f4f6f9 !important; border: 4px solid #1a2533 !important; border-radius: 12px !important; padding: 0px !important; overflow: hidden !important; margin: 60px auto !important; max-width: 900px !important; box-shadow: 0px 15px 30px rgba(0,0,0,0.4) !important;
 }
@@ -63,9 +62,7 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 }
 
 
-/* =========================================
-   4. DASHBOARD E INTERFACCIA PRINCIPALE
-   ========================================= */
+/* 4. DASHBOARD E INTERFACCIA PRINCIPALE*/
 .card-kpi { background-color: white !important; border-radius: 12px !important; padding: 20px 15px !important; margin: 10px 0px !important; box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2) !important; border-top: 5px solid #DA291C !important; text-align: center !important; transition: all 0.3s ease-in-out !important; }
 .card-kpi:hover { transform: translateY(-8px) !important; box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.4) !important; }
 .card-kpi-yellow { border-top-color: #f2a900 !important; }
@@ -110,9 +107,7 @@ div[data-baseweb="input"]:focus-within { border: 2px solid #003366 !important; b
     background-color: #002244 !important; color: #ffffff !important; border-color: #ffffff !important; box-shadow: 0px 6px 12px rgba(0, 51, 102, 0.4) !important; 
 }
 
-/* =========================================
-   5. STILE SPECIALE BOTTONE "RIMUOVI" NEL CARRELLO
-   ========================================= */
+/* 5. STILE SPECIALE BOTTONE "RIMUOVI" NEL CARRELLO */
 div[data-testid="stElementContainer"]:has(.btn-cancella-hook) { display: none !important; }
 div[data-testid="stElementContainer"]:has(.btn-cancella-hook) + div[data-testid="stElementContainer"] .stButton > button {
     background-color: rgba(218, 41, 28, 0.1) !important; color: #DA291C !important; border: 1px solid #DA291C !important; padding: 4px 10px !important; font-size: 13px !important; border-radius: 6px !important; margin-top: 3px !important; width: auto !important; 
@@ -121,9 +116,7 @@ div[data-testid="stElementContainer"]:has(.btn-cancella-hook) + div[data-testid=
     background-color: #DA291C !important; color: #ffffff !important; box-shadow: 0px 4px 8px rgba(218, 41, 28, 0.4) !important; transform: scale(1.05) !important;
 }
 
-/* =========================================
-   6. STILE EXPANDER (MENU A COMPARSA) E CARRELLO 
-   ========================================= */
+/* 6. STILE EXPANDER (MENU A COMPARSA) E CARRELLO */
 .cart-total-box {
     background-color: #1a2533 !important; border-radius: 8px !important; padding: 20px !important; border-left: 6px solid #76c04f !important; margin: 15px 0px !important; display: flex !important; justify-content: space-between !important; align-items: center !important; box-shadow: 0px 5px 15px rgba(0,0,0,0.3) !important;
 }
@@ -155,9 +148,7 @@ div[data-testid="stElementContainer"]:has(.btn-cancella-hook) + div[data-testid=
 [data-testid="stTabs"] button[aria-selected="true"] { color: #ffc107 !important; }
 [data-testid="stTabs"] div[data-baseweb="tab-highlight"] { background-color: #ffc107 !important; }
 
-/* =========================================
-   7. STILE SIDEBAR (NAVIGAZIONE E LOGOUT)
-   ========================================= */
+/* 7. STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
 [data-testid="stSidebar"] h1 { font-size: 30px !important; font-weight: 900 !important; margin-bottom: 10px !important; }
 [data-testid="stSidebar"] .stRadio label p { font-size: 18px !important; font-weight: 600 !important; padding: 6px 0px; }
 
