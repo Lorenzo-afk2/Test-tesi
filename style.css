@@ -1,15 +1,11 @@
-/* =========================================
-   HAVIConnect - Design System Enterprise 
-   ========================================= */
 
-/* 1. PULIZIA GENERALE E HEADER */
 /*
 Il blocco sottostante serve a rimuovere gli elementi predefiniti dell'interfaccia di Streamlit, 
 elementi come marchi, menù tecnici e barra superiore. 
 */
 #MainMenu {visibility: hidden !important;}  /* nasconde il menù a tre puntini*/
 footer {visibility: hidden !important;}     /* nasconde la scritta "made with streamlit" in fondo alla schermata */
-.stDeployButton {visibility: hidden !important; display: none !important;}  /* elimina il pullsante "Deploy" in alto a destra */
+.stDeployButton {display: none !important;}  /* elimina il pullsante "Deploy" in alto a destra */
 [data-testid="stHeader"] {     
     background-color: transparent !important; 
     z-index: 99999 !important;
@@ -27,7 +23,7 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
 
 /* -------------------------------------------------------- */
 
-/* Nasconde la catenella vicino ai titoli in modo SICURO */
+/* Nasconde la catenella vicino ai titoli  */
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 
 /* NASCONDE I SIMBOLI IN ALTO A DESTRA DELLE TABELLE */
