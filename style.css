@@ -32,21 +32,6 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
    
 }
 
-[data-testid="collapsedControl"]:hover,
-[data-testid="stSidebarCollapsedControl"]:hover {
-    background-color: #003366 !important;
-    border-color: #ffc107 !important;
-    transform: scale(1.1) !important;
-}
-
-[data-testid="collapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] svg {
-    fill: #ffffff !important;
-    stroke: #ffffff !important;
-    color: #ffffff !important;
-    width: 25px !important;
-    height: 25px !important;
-}
 /* -------------------------------------------------------- */
 
 /* Nasconde la catenella vicino ai titoli in modo SICURO */
