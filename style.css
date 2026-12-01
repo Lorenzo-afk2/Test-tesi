@@ -58,11 +58,16 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 .login-title { font-weight: bold; font-size: 18px; color: #1a2533; }
 
 [data-testid="stForm"] label { color: #1a2533 !important; font-weight: bold !important; font-size: 13px !important; }
-[data-testid="stForm"] input { background-color: white !important; border: 1px solid #ccc !important; color: #000 !important; font-weight: bold !important; }
+[data-testid="stForm"] input { background-color: white !important; border: 1px solid #ccc !important; 
+                              color: #000 !important; font-weight: bold !important; }
+
 [data-testid="stForm"] [data-testid="stTextInput"] { max-width: 55% !important; }
-[data-testid="stForm"] button[kind="primary"], [data-testid="stForm"] button[kind="secondary"], [data-testid="stForm"] div.stButton > button {
-    background-color: #DA291C !important; color: #ffffff !important; border-radius: 6px !important; max-width: 55% !important; font-weight: bold !important; padding: 12px !important; margin-top: 10px !important; border: 1px solid #DA291C !important;
+
+[data-testid="stForm"] button[kind="primary"] {
+    color: #ffffff !important; border-radius: 6px !important; font-weight: bold !important; 
+    padding: 12px !important; margin-top: 10px !important; 
 }
+
 [data-testid="stForm"] button[kind="primary"]:hover, [data-testid="stForm"] button[kind="secondary"]:hover, [data-testid="stForm"] div.stButton > button:hover { 
     background-color: #b02015 !important; color: #ffffff !important; border-color: #b02015 !important; opacity: 1 !important;
 }
