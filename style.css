@@ -43,6 +43,8 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 /*  3. SCHERMATA DI LOGIN */
 [data-testid="stForm"] {
     background-color: #f4f6f9 !important; border-radius: 12px !important; 
+    padding: 0px !important; overflow: hidden !important; 
+    margin: 60px auto !important; max-width: 900px !important; 
 }
 
 [data-testid="stForm"] [data-testid="stHorizontalBlock"] { gap: 0 !important; }
