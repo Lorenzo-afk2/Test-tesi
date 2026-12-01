@@ -81,10 +81,6 @@ if not st.session_state['autenticato']:
         with col_left:
             st.markdown("""
                 <div class="login-left-panel">
-                    <div class="login-brand-row">
-                        <span class="login-brand-m">M</span>
-                        <span class="login-brand-text">HAVI & McD</span>
-                    </div>
                     <div class="login-desc">Portale Ottimizzazione Scorte & Riordino Lotti</div>
                 </div>
             """, unsafe_allow_html=True)
@@ -160,7 +156,6 @@ def genera_database_simulato(nome_prodotto):
 # =====================================================================
 # 4. SIDEBAR - MENU DI NAVIGAZIONE
 # =====================================================================
-st.sidebar.image("https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/McDonald%27s_Golden_Arches.svg/120px-McDonald%27s_Golden_Arches.svg.png", width=60)
 st.sidebar.title("Menu Principale")
 
 pagina_selezionata = st.sidebar.radio(
