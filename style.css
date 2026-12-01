@@ -32,12 +32,12 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 
 /* 2. SFONDO GLOBALE APP */
 .stApp {
-    background: linear-gradient(135deg, #0a111a, #1a2533) !important;
+    background-color: #1a2533 !important;
     color: #ffffff !important;
     font-family: 'Segoe UI', Arial, sans-serif !important;
 }
-h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important; letter-spacing: 0.5px; }
-
+h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
+/*  i tre livelli di titoli di streamlit assumono il colore bianco, vengono impostati con un grassetto marcato*/
 
 /* =========================================
    3. SCHERMATA DI LOGIN
