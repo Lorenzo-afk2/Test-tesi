@@ -27,7 +27,7 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 
 /* NASCONDE I SIMBOLI IN ALTO A DESTRA DELLE TABELLE */
-[data-testid="stElementToolbar"] { display: none !important; visibility: hidden !important; }
+[data-testid="stElementToolbar"] { display: none !important;}
 
 
 /* 2. SFONDO GLOBALE APP */
