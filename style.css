@@ -3,12 +3,19 @@
    ========================================= */
 
 /* 1. PULIZIA GENERALE E HEADER */
-#MainMenu {visibility: hidden !important;}
-footer {visibility: hidden !important;}
-.stDeployButton {visibility: hidden !important; display: none !important;}
-[data-testid="stHeader"] {
-    background-color: transparent !important;
+/*
+Il blocco sottostante serve a rimuovere gli elementi predefiniti dell'interfaccia di Streamlit, 
+elementi come marchi, menù tecnici e barra superiore. 
+*/
+#MainMenu {visibility: hidden !important;}  /* nasconde il menù a tre puntini*/
+footer {visibility: hidden !important;}     /* nasconde la scritta "made with streamlit" in fondo alla schermata */
+.stDeployButton {visibility: hidden !important; display: none !important;}  /* elimina il pullsante "Deploy" in alto a destra */
+[data-testid="stHeader"] {     
+    background-color: transparent !important; 
     z-index: 99999 !important;
+    /* queste tre righe di codice agiscono sulla barra superiore di streamlit, 
+   elimina lo sfondo opaco e porta l'intestazione sul livello più alto della pagina, 
+   evitando che altri elementi vadano a finire sopra il pulsante della sidebar*/
 }
 
 /* --- FIX DEFINITIVO E INCANCELLABILE FRECCIA SIDEBAR --- */
@@ -17,19 +24,12 @@ footer {visibility: hidden !important;}
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
-    background-color: #DA291C !important;
-    border: 2px solid white !important;
-    border-radius: 8px !important;
+   
     position: fixed !important;
     top: 15px !important;
     left: 15px !important;
     z-index: 9999999 !important;
-    width: 45px !important;
-    height: 45px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.6) !important;
-    transition: all 0.3s ease !important;
+   
 }
 
 [data-testid="collapsedControl"]:hover,
