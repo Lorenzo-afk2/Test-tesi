@@ -44,11 +44,9 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 [data-testid="stForm"] {
     /* imposta lo sfondo chiaro, gli angoli arrotondati e centra la scheda nella pagina */
     background-color: #f4f6f9 !important; border-radius: 12px !important;  
-    padding: 0px !important; overflow: hidden !important;
     margin: 60px auto !important; max-width: 900px !important; 
 }
 
-[data-testid="stForm"] [data-testid="stHorizontalBlock"] { gap: 0 !important; }
 [data-testid="stForm"] [data-testid="column"]:first-child { background-color: #ffffff !important; }
 .login-left-panel { padding: 40px 30px; height: 100%; min-height: 380px; display: flex; flex-direction: column; justify-content: center; }
 .login-desc { color: #4a5568 !important; font-size: 16px; line-height: 1.5; font-weight: 600; }
