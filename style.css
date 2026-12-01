@@ -18,17 +18,11 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
    evitando che altri elementi vadano a finire sopra il pulsante della sidebar*/
 }
 
-/* --- FIX DEFINITIVO E INCANCELLABILE FRECCIA SIDEBAR --- */
+/* Impedisce a Streamlit di nascondere il pulsante per aprire e chiudere la sidebar */
 [data-testid="stSidebarCollapsedControl"] {
     display: flex !important;
     visibility: visible !important;
-    opacity: 1 !important;
-   
-    position: fixed !important;
-    top: 15px !important;
-    left: 15px !important;
-    z-index: 9999999 !important;
-   
+    opacity: 1 !important; 
 }
 
 /* -------------------------------------------------------- */
