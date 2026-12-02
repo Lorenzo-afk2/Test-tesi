@@ -147,7 +147,7 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
     color: #1a2533 !important; 
 }
 
-/* FIX TESTO INVISIBILE NELL'EXPANDER: Forza il blu scuro per tutti i testi dentro il riquadro bianco */
+/* Forza il blu scuro per tutti i testi dentro il riquadro bianco */
 [data-testid="stExpanderDetails"] p, 
 [data-testid="stExpanderDetails"] span, 
 [data-testid="stExpanderDetails"] strong, 
@@ -155,11 +155,17 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
     color: #1a2533 !important;
 }
 
-
-
-/* 7. STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
+/* STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
 [data-testid="stSidebar"] h1 { font-size: 30px !important; font-weight: 900 !important; margin-bottom: 10px !important; }
 [data-testid="stSidebar"] .stRadio label p { font-size: 18px !important; font-weight: 600 !important; padding: 6px 0px; }
 
-[data-testid="stSidebar"] .stButton > button { background-color: #1a2533 !important; color: #ffffff !important; border: 2px solid #DA291C !important; border-radius: 8px !important; padding: 12px 15px !important; font-size: 16px !important; font-weight: bold !important; width: 100% !important; transition: all 0.3s ease !important; box-shadow: 0px 4px 6px rgba(0,0,0,0.1) !important; }
-[data-testid="stSidebar"] .stButton > button:hover { background-color: #DA291C !important; color: #ffffff !important; border-color: #DA291C !important; transform: translateY(-2px) !important; box-shadow: 0px 6px 12px rgba(218, 41, 28, 0.3) !important; }
+[data-testid="stSidebar"] .stButton > button { background-color: #1a2533 !important; color: #ffffff !important; 
+                                              border: 2px solid #DA291C !important; border-radius: 8px !important; 
+                                              padding: 12px 15px !important; font-size: 16px !important; 
+                                              font-weight: bold !important; width: 100% !important; 
+                                              transition: all 0.3s ease !important; 
+                                             }
+[data-testid="stSidebar"] .stButton > button:hover { background-color: #DA291C !important; color: #ffffff !important;
+                                                    border-color: #DA291C !important; 
+                                                    transform: translateY(-2px) !important; 
+                                                   }
