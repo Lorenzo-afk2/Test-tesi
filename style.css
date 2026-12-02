@@ -155,9 +155,7 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
     color: #1a2533 !important;
 }
 
-[data-testid="stTabs"] button { font-size: 16px !important; font-weight: bold !important; color: #a0aec0 !important; }
-[data-testid="stTabs"] button[aria-selected="true"] { color: #ffc107 !important; }
-[data-testid="stTabs"] div[data-baseweb="tab-highlight"] { background-color: #ffc107 !important; }
+
 
 /* 7. STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
 [data-testid="stSidebar"] h1 { font-size: 30px !important; font-weight: 900 !important; margin-bottom: 10px !important; }
