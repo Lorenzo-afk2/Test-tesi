@@ -72,9 +72,7 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 /* 4. DASHBOARD E INTERFACCIA PRINCIPALE*/
 .card-kpi { background-color: white !important; border-radius: 12px !important; padding: 20px 15px !important;
            margin: 10px 0px !important; border-top: 5px solid #DA291C !important; text-align: center !important; 
-           transition: all 0.3s ease-in-out !important; }
-.card-kpi:hover { transform: translateY(-8px) !important; }
-
+          
 .card-kpi-yellow { border-top-color: #f2a900 !important; }
 .card-kpi-green { border-top-color: #76c04f !important; }
 
