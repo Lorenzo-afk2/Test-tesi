@@ -365,33 +365,13 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
 
     # === 7. CARRELLO E GESTIONE ===
-    if st.session_state['mostra_carrello']:
+
+   if st.session_state['mostra_carrello']:
         st.markdown("---")
         st.markdown("## Riepilogo Ordine in Corso")
 
         if len(st.session_state['carrello']) > 0:
-            
-          c_h1, c_h2, c_h3, c_h4, c_h5, c_h6 = st.columns([0.5, 2, 3, 1.5, 1.5, 1])
-
-c_h1.markdown("**N.**")
-
-c_h2.markdown("**Reparto**")
-
-c_h3.markdown("**Prodotto**")
-
-c_h4.markdown("**Quantità**")
-
-c_h5.markdown("**Prezzo Unit.**")
-
-c_h6.markdown("**Azione**")
-
-st.markdown("<hr style='margin-top: 5px; margin-bottom: 5px; border-color: #334155;'>", unsafe_allow_html=True)
-
-
-
-for i, item in enumerate(st.session_state['carrello']):
-
-           c_h1, c_h2, c_h3, c_h4, c_h5, c_h6 = st.columns([0.5, 2, 3, 1.5, 1.5, 1])
+            c_h1, c_h2, c_h3, c_h4, c_h5, c_h6 = st.columns([0.5, 1.8, 2.8, 1.2, 1.4, 1.8])
             c_h1.markdown("**N.**")
             c_h2.markdown("**Reparto**")
             c_h3.markdown("**Prodotto**")
@@ -401,42 +381,41 @@ for i, item in enumerate(st.session_state['carrello']):
             st.markdown("<hr style='margin-top: 5px; margin-bottom: 5px; border-color: #334155;'>", unsafe_allow_html=True)
 
             for i, item in enumerate(st.session_state['carrello']):
-                c1, c2, c3, c4, c5, c6 = st.columns([0.5, 2, 3, 1.5, 1.5, 1])
+                c1, c2, c3, c4, c5, c6 = st.columns([0.5, 1.8, 2.8, 1.2, 1.4, 1.8])
                 c1.markdown(f"<div style='margin-top: 10px;'>{i + 1}</div>", unsafe_allow_html=True)
                 c2.markdown(f"<div style='margin-top: 10px;'>{item['Reparto']}</div>", unsafe_allow_html=True)
                 c3.markdown(f"<div style='margin-top: 10px;'>{item['Prodotto']}</div>", unsafe_allow_html=True)
                 c4.markdown(f"<div style='margin-top: 10px;'>{item['Quantità']}</div>", unsafe_allow_html=True)
                 c5.markdown(f"<div style='margin-top: 10px;'>{item['Prezzo Unit.']}</div>", unsafe_allow_html=True)
-                
+
                 with c6:
-                    st.markdown('<span class="btn-cancella-hook"></span>', unsafe_allow_html=True)
                     if st.button("🗑️ Rimuovi", key=f"del_cart_row_{i}"):
                         st.session_state['carrello'].pop(i)
                         st.rerun()
                 st.markdown("<hr style='margin-top: 0px; margin-bottom: 5px; border-color: #1a2533;'>", unsafe_allow_html=True)
- 
+
             totale_complessivo = sum([item["Totale"] for item in st.session_state['carrello']])
-            
+
             st.markdown(f"""
                 <div class="cart-total-box">
                     <div class="cart-total-label">Totale Provvisorio Ordine:</div>
                     <div class="cart-total-value">{totale_complessivo:,.2f} €</div>
                 </div>
             """, unsafe_allow_html=True)
-            
+
             st.markdown("<br>", unsafe_allow_html=True)
-            
+
             col_btn_clear, col_btn_submit = st.columns(2)
-            
+
             with col_btn_clear:
                 if st.button("CANCELLA TUTTO L'ORDINE"):
                     st.session_state['carrello'] = []
-                    st.rerun() 
-                    
+                    st.rerun()
+
             with col_btn_submit:
                 if st.button("TRASMETTI ORDINE AD HAVI", type="primary"):
                     st.success("Protocollo approvato. Ordine trasmesso con successo ai sistemi HAVI.")
-                    st.session_state['carrello'] = [] 
+                    st.session_state['carrello'] = []
         else:
             st.info("La distinta d'ordine è attualmente vuota. Seleziona i prodotti in alto per iniziare.")
 
