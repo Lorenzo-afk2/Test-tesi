@@ -132,7 +132,11 @@ div[class*="st-key-rimuovi_"] button {
     border-radius: 6px !important;
     transition: all 0.2s ease !important;
 }
-
+div[class*="st-key-rimuovi_"] button p {
+    color: #DA291C !important;
+    font-weight: bold !important;
+    font-size: 13px !important;
+}
 /* 6. STILE EXPANDER (MENU A COMPARSA) E CARRELLO */
 .cart-total-box {
     background-color: #1a2533 !important; border-radius: 8px !important; padding: 20px !important; border-left: 6px solid #76c04f !important; margin: 15px 0px !important; display: flex !important; justify-content: space-between !important; align-items: center !important; box-shadow: 0px 5px 15px rgba(0,0,0,0.3) !important;
