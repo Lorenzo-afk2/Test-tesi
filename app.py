@@ -366,7 +366,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     # === 7. CARRELLO E GESTIONE ===
 
-   if st.session_state['mostra_carrello']:
+if st.session_state['mostra_carrello']:
         st.markdown("---")
         st.markdown("## Riepilogo Ordine in Corso")
 
