@@ -74,6 +74,7 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
            margin: 10px 0px !important; border-top: 5px solid #DA291C !important; text-align: center !important; 
            transition: all 0.3s ease-in-out !important; }
 .card-kpi:hover { transform: translateY(-8px) !important; }
+
 .card-kpi-yellow { border-top-color: #f2a900 !important; }
 .card-kpi-green { border-top-color: #76c04f !important; }
 
@@ -85,16 +86,28 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 .kpi-dettaglio { color: #2c3e50 !important; font-size: 12px !important; font-style: italic !important; }
 .kpi-dettaglio b { color: #1a2533 !important; }
 
-.metric-box { background-color: #003366 !important; border-radius: 12px !important; padding: 20px 15px !important; margin: 10px 0px !important; text-align: center !important; border-bottom: 4px solid #ffc107 !important; box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2) !important; }
-.metric-title { color: #ffffff !important; font-size: 14px !important; font-weight: bold !important; text-transform: uppercase !important; letter-spacing: 1px !important; }
-.metric-value { color: #ffc107 !important; font-size: 34px !important; font-weight: 900 !important; margin: 8px 0px !important; } 
+.metric-box { background-color: #003366 !important; border-radius: 12px !important; 
+             padding: 20px 15px !important; margin: 10px 0px !important; text-align: center !important; 
+             border-bottom: 4px solid #ffc107 !important; }
+.metric-title { color: #ffffff !important; font-size: 14px !important; font-weight: bold !important; 
+               text-transform: uppercase !important; }
+.metric-value { color: #ffc107 !important; font-size: 34px !important; font-weight: 900 !important; 
+               margin: 8px 0px !important; } 
 .metric-subtitle { color: white !important; font-size: 12px !important; font-style: italic !important; }
-.card-kpi-mini { background-color: white !important; border-radius: 10px !important; padding: 20px 15px !important; margin: 10px 0px !important; box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12) !important; border-top: 5px solid #DA291C !important; text-align: center !important; transition: all 0.2s ease-in-out !important; }
+
+.card-kpi-mini { background-color: white !important; border-radius: 10px !important; 
+                padding: 20px 15px !important; margin: 10px 0px !important; 
+                box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12) !important; border-top: 5px solid #DA291C !important; 
+                text-align: center !important; transition: all 0.2s ease-in-out !important; }
 .card-kpi-mini:hover { transform: translateY(-4px) !important; box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2) !important; }
+
 .card-kpi-mini-yellow { border-top-color: #f2a900 !important; }
 .card-kpi-mini-green { border-top-color: #76c04f !important; }
-.card-kpi-mini .kpi-titolo { color: #7b8898 !important; font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; }
-.card-kpi-mini .kpi-valore { color: #DA291C !important; font-size: 30px !important; font-weight: 900 !important; margin: 8px 0px !important; }
+
+.card-kpi-mini .kpi-titolo { color: #7b8898 !important; font-size: 13px !important; font-weight: bold !important; 
+                            text-transform: uppercase !important; }
+.card-kpi-mini .kpi-valore { color: #DA291C !important; font-size: 30px !important; font-weight: 900 !important; 
+                            margin: 8px 0px !important; }
 .kpi-valore-green { color: #76c04f !important; }
 
 /* Box Parametri Contrattuali */
