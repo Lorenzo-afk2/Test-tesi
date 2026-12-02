@@ -192,7 +192,7 @@ if pagina_selezionata == "🏠 Home Page":
     
     with col_centro:
         st.markdown(f"""
-            <div class="card-kpi-mini">
+            <div class="card-kpi">
                 <div class="kpi-titolo">Livello Servizio Medio Ristorante</div>
                 <div class="kpi-valore">{livello_medio:.1f}%</div>
             </div>
