@@ -93,20 +93,6 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
                margin: 8px 0px !important; } 
 .metric-subtitle { color: white !important; font-size: 12px !important; font-style: italic !important; }
 
-.card-kpi-mini { background-color: white !important; border-radius: 10px !important; 
-                padding: 20px 15px !important; margin: 10px 0px !important; 
-                box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12) !important; border-top: 5px solid #DA291C !important; 
-                text-align: center !important; transition: all 0.2s ease-in-out !important; }
-.card-kpi-mini:hover { transform: translateY(-4px) !important; box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2) !important; }
-
-.card-kpi-mini-yellow { border-top-color: #f2a900 !important; }
-.card-kpi-mini-green { border-top-color: #76c04f !important; }
-
-.card-kpi-mini .kpi-titolo { color: #7b8898 !important; font-size: 13px !important; font-weight: bold !important; 
-                            text-transform: uppercase !important; }
-.card-kpi-mini .kpi-valore { color: #DA291C !important; font-size: 30px !important; font-weight: 900 !important; 
-                            margin: 8px 0px !important; }
-.kpi-valore-green { color: #76c04f !important; }
 
 /* Box Parametri Contrattuali */
 .contract-box { background-color: #e2e8f0 !important; border-radius: 8px !important; padding: 15px !important; border-left: 5px solid #7b8898 !important; color: #1a2533 !important; margin: 5px 0px !important; box-shadow: inset 0px 0px 5px rgba(0,0,0,0.05) !important; }
