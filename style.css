@@ -124,6 +124,14 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 
 /* 5. STILE SPECIALE BOTTONE "RIMUOVI" NEL CARRELLO */
 
+div[class*="st-key-rimuovi_"] button {
+    background-color: #fff5f5 !important;
+    color: #DA291C !important;
+    border: 1.5px solid #DA291C !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
 
 /* 6. STILE EXPANDER (MENU A COMPARSA) E CARRELLO */
 .cart-total-box {
