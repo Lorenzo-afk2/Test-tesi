@@ -5,18 +5,15 @@ import math
 import os
 import plotly.express as px
 
-# =====================================================================
 # 1. SETUP INIZIALE E COLLEGAMENTO CSS
-# =====================================================================
 st.set_page_config(page_title="HAVIConnect - Store", layout="wide", initial_sidebar_state="expanded")
 
 if os.path.exists("style.css"):
     with open("style.css") as f:
         st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
 
-# =====================================================================
+
 # 2. SISTEMA DI AUTENTICAZIONE E MEMORIA (Carrello & Inventario)
-# =====================================================================
 if 'autenticato' not in st.session_state:
     st.session_state['autenticato'] = False
 
@@ -107,9 +104,8 @@ if not st.session_state['autenticato']:
     st.stop() 
 
 
-# =====================================================================
+
 # 3. DATI IN MEMORIA E RANGE DI CONSUMO
-# =====================================================================
 catalogo_prodotti = {
     "❄️ Congelato": ["Hamburger di Manzo 4:1", "Hamburger di Manzo 7:1", "Hamburger di manzo 10:1", "Mc Fries", "McNugget di pollo"],
     "🥬 Fresco": ["Insalata Iceberg", "Insalata Batavia", "Mela", "Ananas", "Actimel"],
@@ -152,10 +148,7 @@ def genera_database_simulato(nome_prodotto):
     
     return df
 
-
-# =====================================================================
 # 4. SIDEBAR - MENU DI NAVIGAZIONE
-# =====================================================================
 st.sidebar.title("Menu Principale")
 
 pagina_selezionata = st.sidebar.radio(
@@ -170,15 +163,13 @@ if st.sidebar.button("🚪 Log out"):
     st.rerun()
 
 
-# =====================================================================
 # 5. ROUTING: PAGINA HOME
-# =====================================================================
 if pagina_selezionata == "🏠 Home Page":
     st.title("Dashboard Direzionale | IT-07100-SASSARI")
     st.markdown("#### Benvenuto nel sistema di gestione logistica. Seleziona un modulo dal menu laterale per iniziare.")
     st.markdown("---")
     
-    # CALCOLO DINAMICO DEL LIVELLO DI SERVIZIO
+    # CALCOLO DEL LIVELLO DI SERVIZIO
     if len(st.session_state['carrello']) > 0:
         livelli_salvati = [item.get("Livello_Servizio", 95) for item in st.session_state['carrello']]
         livello_medio = sum(livelli_salvati) / len(livelli_salvati)
@@ -199,9 +190,7 @@ if pagina_selezionata == "🏠 Home Page":
         """, unsafe_allow_html=True)
 
 
-# =====================================================================
 # 6. ROUTING: COMPILAZIONE ORDINE (MODELLO EOQ ACCADEMICO PURO)
-# =====================================================================
 elif pagina_selezionata == "📦 Compilazione Ordine":
     
     st.markdown("## Compilazione ordine - Modello EOQ, ROP & SAFETY STOCK")
@@ -210,7 +199,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     L = 3.0  # Lead Time di consegna
     costo_ordine = 50.0 
 
-    # === 0. PARAMETRI CONTRATTUALI BLOCCATI (EXPANDER IN CIMA) ===
+    # 0. PARAMETRI CONTRATTUALI BLOCCATI (EXPANDER IN CIMA)
     with st.expander("📊 Parametri Logistici (Bloccati da Direzione)", expanded=False):
         col_c1, col_c2 = st.columns(2)
         with col_c1:
@@ -220,7 +209,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("---")
 
-    # === 1. SELEZIONE PRODOTTO E PARAMETRI VARIABILI ===
+    #1. SELEZIONE PRODOTTO E PARAMETRI VARIABILI
     st.markdown("### 1. Seleziona l'articolo da analizzare")
     
     col_rep, col_prod = st.columns(2)
@@ -231,7 +220,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     prezzo_base = prezzi_prodotti[prodotto_scelto]
 
-    # === 2. ESTRAZIONE DATI STORICI E GIACENZA ===
+    #2. ESTRAZIONE DATI STORICI E GIACENZA
     df_storico = genera_database_simulato(prodotto_scelto)
     calc_d_media = df_storico['Domanda_Scatole'].mean()
     calc_sigma = df_storico['Domanda_Scatole'].std()
@@ -242,7 +231,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     giacenza_attuale = int(riga_prodotto['Scatole'].values[0]) if not riga_prodotto.empty else 0
 
 
-    # === 3. PANNELLO DI INSERIMENTO DATI (UTENTE) ===
+    #3. PANNELLO DI INSERIMENTO DATI (UTENTE)
     st.markdown("---")
     st.markdown("### 2. Parametri del Modello Matematico")
     st.info("💡 **Modalità Analitica:** Per calcolare un lotto economico realistico sui prodotti deperibili, il sistema applica il **Vincolo della Shelf Life**: l'EOQ teorico viene ridotto matematicamente se i giorni di copertura dell'ordine superano i giorni di vita utile del prodotto.")
@@ -278,7 +267,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
             input_shelf_life = 99999
 
 
-    # === 4. CALCOLI ALGORITMO EOQ & ROP CON VINCOLO DI SHELF LIFE ===
+    #4. CALCOLI ALGORITMO EOQ & ROP CON VINCOLO DI SHELF LIFE
     z_scores = {90: 1.28, 95: 1.65, 99: 2.33}
     z = z_scores[livello_servizio]
 
@@ -302,7 +291,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     else:
         eoq_corretto = eoq_teorico
 
-    # Logica Manageriale con dicitura perfetta
+    # Logica decisionale e suggerimento d'ordine
     if giacenza_attuale <= rop:
         ordine_suggerito = int(eoq_corretto)
         stato_giacenza = "inferiore" if giacenza_attuale < int(rop) else "uguale"
@@ -313,7 +302,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
         messaggio_ordine = f"✅ **REGOLARE:** La giacenza attuale ({giacenza_attuale}) è superiore al Livello di Riordino ({int(rop)}). Nessun ordine necessario."
 
 
-    # === 5. VISUALIZZAZIONE RISULTATI MATEMATICI ===
+    #5. VISUALIZZAZIONE RISULTATI MATEMATICI
     st.markdown("<br>", unsafe_allow_html=True)
     st.subheader("Risultati Algoritmo EOQ, ROP & SAFETY STOCK")
     
@@ -327,7 +316,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("---")
 
-    # === 6. COMPILAZIONE ORDINE FINALE ===
+    #6. COMPILAZIONE ORDINE FINALE
     st.markdown("### 3. Azione e Carrello")
     
     if giacenza_attuale <= rop:
@@ -364,7 +353,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
         st.button("RIEPILOGO ORDINE E CARRELLO", on_click=toggle_carrello)
 
 
-    # === 7. CARRELLO E GESTIONE ===
+    #7. CARRELLO E GESTIONE
 
 if st.session_state['mostra_carrello']:
         st.markdown("---")
@@ -420,9 +409,7 @@ if st.session_state['mostra_carrello']:
             st.info("La distinta d'ordine è attualmente vuota. Seleziona i prodotti in alto per iniziare.")
 
 
-# =====================================================================
 # 7. ROUTING: INVENTARIO INTERATTIVO
-# =====================================================================
 elif pagina_selezionata == "📋 Inventario":
     st.title("📋 Inventario di Magazzino")
     st.markdown("Visualizza, cerca e aggiorna le giacenze attuali in tempo reale.")
@@ -533,9 +520,8 @@ elif pagina_selezionata == "📋 Inventario":
                     st.warning("Questo reparto è vuoto.")
 
 
-# =====================================================================
+
 # 8. ROUTING: CONSUMAZIONI EFFETTUATE
-# =====================================================================
 elif pagina_selezionata == "📊 Consumazioni Effettuate":
     st.title("📊 Storico Consumazioni Effettuate")
     st.markdown("Analizza le vendite e i consumi elaborati dal sistema. I dati mostrano l'andamento degli ultimi **3 anni** (1095 giorni).")
