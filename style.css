@@ -88,36 +88,65 @@ spaziatura interna e margine superiore*/
 }
 
 /* DASHBOARD E INTERFACCIA PRINCIPALE*/
+
+/*Scheda KKPI base: sfondo bianco, angoli arrotondati, spaziatura e margini dedicati,
+bordo superiore rosso e testo centrato*/
 .card-kpi { background-color: white !important; border-radius: 12px !important; padding: 20px 15px !important;
            margin: 10px 0px !important; border-top: 5px solid #DA291C !important; text-align: center !important;}
 
+/*Scheda KPI gialla: sostituisce il bordo superiore con il giallo*/
 .card-kpi-yellow { border-top-color: #f2a900 !important; }
+
+/*Scheda KPI verde: sostituisce il bordo superiore con il verde*/
 .card-kpi-green { border-top-color: #76c04f !important; }
 
+/*Titolo della scheda KPI: grigio, carattere 14 px, scritto in grassetto e tutto maiuscolo*/
 .kpi-titolo { color: #7b8898 !important; font-size: 14px !important; font-weight: bold !important; 
              text-transform: uppercase !important; }
+
+/*Valore della scheda KPI: rosso, carattere 34 px, supergrassetto e margine verticale*/
 .kpi-valore { color: #DA291C !important; font-size: 34px !important; font-weight: 900 !important; 
              margin: 8px 0px !important; } 
 
+/*Testo inferiore della scheda KPI: blu-grigio scuro, carattere 12 px e scritto in corsivo*/
 .kpi-dettaglio { color: #2c3e50 !important; font-size: 12px !important; font-style: italic !important; }
 .kpi-dettaglio b { color: #1a2533 !important; }
 
+/*Riquadro metriche: sfondo blu, angoli arrotondati, spaziatura interna e margini dedicati,
+testo centrato e bordo inferiore giallo*/
 .metric-box { background-color: #003366 !important; border-radius: 12px !important; 
              padding: 20px 15px !important; margin: 10px 0px !important; text-align: center !important; 
              border-bottom: 4px solid #ffc107 !important; }
+
+/*Titolo del riquadro delle metriche: testo bianco, carattere 14 px, 
+scritto in grassetto e in maiuscolo*/
 .metric-title { color: #ffffff !important; font-size: 14px !important; font-weight: bold !important; 
                text-transform: uppercase !important; }
+
+/*Valore numerico del riquadro delle metriche: giallo ambra, carattere 34 px, supergrassetto
+e margine verticale*/
 .metric-value { color: #ffc107 !important; font-size: 34px !important; font-weight: 900 !important; 
                margin: 8px 0px !important; } 
+
+/*Sottotilo del riquadro delle metriche: testo bianco, carattere 12 px e scritto in corsivo*/
 .metric-subtitle { color: white !important; font-size: 12px !important; font-style: italic !important; }
 
 
 /* Box Parametri Logistici*/
+
+/*Contenitore parametri logistici: sfondo grigio chiaro, angoli arrotondati,
+spaziatura interna dedicata, bordo sinistro grigio e margine verticale */
 .contract-box { background-color: #e2e8f0 !important; border-radius: 8px !important; 
                padding: 15px !important; border-left: 5px solid #7b8898 !important; 
                margin: 5px 0px !important; }
+
+/*Titolo del contenitore; carattere 13 px, scritto in grassettom tutto maiuscolo
+e di colore grigio con un margine inferiore
+*/
 .contract-title { font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; 
                  color: #4a5568 !important; margin-bottom: 5px !important; }
+
+/*Valore numerico/testuale del parametro: carattere 22 px, supergrassetto e scritto in blu scuro*/
 .contract-value { font-size: 22px !important; font-weight: 900 !important; color: #1a2533 !important; }
 
 
