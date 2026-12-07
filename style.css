@@ -181,13 +181,20 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
 
 
 /* STILE EXPANDER (MENU A COMPARSA) E CARRELLO */
+
+/*Riquadro del totale carrello: sfondo blu scuro, angoli arrotondati, spaziatura interna dedicata,
+bordo sinistro verde, margine verticale, layout flexbox*/
 .cart-total-box {
     background-color: #1a2533 !important; border-radius: 8px !important; padding: 20px !important; 
     border-left: 6px solid #76c04f !important; margin: 15px 0px !important; display: flex !important; 
     justify-content: space-between !important; align-items: center !important; 
 }
+
+/*Etichetta del totale carrello: testo bianco, carattere 18 px, scritto in grasssetto e tutto maiuscolo*/
 .cart-total-label { color: #ffffff !important; font-size: 18px !important; font-weight: bold !important; 
                    text-transform: uppercase !important;}
+
+
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
 /* Stile dell'Expander (Il menu apribile) */
