@@ -152,20 +152,29 @@ e di colore grigio con un margine inferiore
 
 
 /* --- STILI GLOBALI BOTTONI APP PRINCIPALE --- */
+
+/*Pulsante standard: sfondo bianco, testo blu scuro con carattere 12 px,
+scritto in grassetto e con una spaziatura interna dedicata, bordo grigio,
+angoli arrotondati e transazione fluida. 
+Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel contenitore*/
 .stButton > button { 
     background-color: #ffffff !important; color: #1a2533 !important; border-radius: 6px !important; 
     padding: 10px 24px !important; font-weight: bold !important; font-size: 15px !important; 
     width: 100% !important; border: 1px solid #cbd5e1 !important; transition: all 0.2s ease !important; 
 }
 
+/*Al passaggio del mouse. pulsante standard: bordo e testo blu, sfondo grigio e sollevamento verticale di 2 px*/
 .stButton > button:hover { 
     border-color: #003366 !important; color: #003366 !important; 
     background-color: #f1f5f9 !important; transform: translateY(-2px) !important; 
 }
 
+/*Pulsante principale: sfondo blu scuro, testo bianco e bordo da 2 px*/
 .stButton > button[kind="primary"] { 
     background-color: #003366 !important; color: #ffffff !important; border: 2px solid #003366 !important; 
 }
+
+/*Al passaggio del mouse. pulsante principale: scurisce lo sfondo, testo e bordo bianco */
 .stButton > button[kind="primary"]:hover { 
     background-color: #002244 !important; color: #ffffff !important; border-color: #ffffff !important; 
 }
