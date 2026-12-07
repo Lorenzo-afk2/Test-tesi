@@ -47,23 +47,41 @@ h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
     margin: 60px auto !important; max-width: 900px !important; 
 }
 
-
+/*Colonna sinistra del Form, forza lo sfondo bianco */
 [data-testid="stForm"] [data-testid="column"]:first-child { background-color: #ffffff !important; }
+
+/* Pannello della colonna di sinistra, imposta la spaziatura interna,
+l'altezza minima e lo centra verticalmente*/
 .login-left-panel { padding: 40px 30px; height: 100%; min-height: 380px; display: flex; 
                    flex-direction: column; justify-content: center; }
+
+/* Testo del pannello di sinistra, scritto di colore grigio, carattere 16 px,
+interlinea 1.5 e in semigrassetto*/
 .login-desc { color: #4a5568 !important; font-size: 16px; line-height: 1.5; font-weight: 600; }
 
+/*Colonna destra del form, imposta la spaziatura interna*/
 [data-testid="stForm"] [data-testid="column"]:nth-child(2) { padding: 30px 40px !important; }
+
+/*Colonna destra del login, allinea gli elementi e crea una linea separatrice */
 .login-right-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; 
                      border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+
+/*Titolo della schermata di Login, in blu scuro, carattere 18 px e in grassetto*/
 .login-title { font-weight: bold; font-size: 18px; color: #1a2533; }
 
+/*Etichette dei campi del Form, blu scuro, in grassetto e carattere 13 px*/
 [data-testid="stForm"] label { color: #1a2533 !important; font-weight: bold !important; font-size: 13px !important; }
+
+/*Caselle di input del form, sfondo bianco, bordo grigio da 1 px e
+testo inserito all'interno della casella in nero e grassetto*/
 [data-testid="stForm"] input { background-color: white !important; border: 1px solid #ccc !important; 
                               color: #000 !important; font-weight: bold !important; }
 
+/*Limita la larghezza massima al 55% della colonna per le caselle di input*/
 [data-testid="stForm"] [data-testid="stTextInput"] { max-width: 55% !important; }
 
+/* Pulsante di conferma Login, testo bianco in grassetto, angoli arrotondati con 6 px,
+spaziatura interna e margine superiore*/
 [data-testid="stForm"] button[kind="primary"] {
     color: #ffffff !important; border-radius: 6px !important; font-weight: bold !important; 
     padding: 12px !important; margin-top: 10px !important; 
