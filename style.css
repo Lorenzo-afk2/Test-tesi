@@ -1,66 +1,64 @@
 
-/*
-Il blocco sottostante serve a rimuovere gli elementi predefiniti dell'interfaccia di Streamlit, 
-elementi come marchi, menù tecnici e barra superiore. 
-*/
-#MainMenu {visibility: hidden !important;}  /* nasconde il menù a tre puntini*/
-footer {visibility: hidden !important;}     /* nasconde la scritta "made with streamlit" in fondo alla schermata */
-.stDeployButton {display: none !important;}  /* elimina il pulsante "Deploy" in alto a destra */
+/*Il blocco sottostante serve a rimuovere gli elementi predefiniti dell'interfaccia di Streamlit, 
+elementi come marchi, menù tecnici e barra superiore. */
+#MainMenu {visibility: hidden !important;}  /*Nasconde il menù a tre puntini*/
+footer {visibility: hidden !important;}     /*Nasconde la scritta "made with streamlit" in fondo alla schermata*/
+.stDeployButton {display: none !important;}  /*Elimina il pulsante "Deploy" in alto a destra*/
 [data-testid="stHeader"] {     
     background-color: transparent !important; 
     z-index: 99999 !important;
-    /* queste tre righe di codice agiscono sulla barra superiore di streamlit, 
+    /*Queste tre righe di codice agiscono sulla barra superiore di streamlit, 
    elimina lo sfondo opaco e porta l'intestazione sul livello più alto della pagina, 
    evitando che altri elementi vadano a finire sopra il pulsante della sidebar*/
 }
 
-/* Impedisce a Streamlit di nascondere il pulsante per aprire e chiudere la sidebar */
+/*Impedisce a Streamlit di nascondere il pulsante per aprire e chiudere la sidebar*/
 [data-testid="stSidebarCollapsedControl"] {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important; 
 }
 
-/* Nasconde la catenella vicino ai titoli  */
+/*Nasconde la catenella vicino ai titoli*/
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 
-/* nasconde i simboli in alto a destra delle tabelle*/
+/*Nasconde i simboli in alto a destra delle tabelle*/
 [data-testid="stElementToolbar"] { display: none !important;}
 
 
-/* SFONDO GLOBALE APP */
+/*SFONDO GLOBALE APP*/
 .stApp {
     background-color: #1a2533 !important;
     color: #ffffff !important;
     font-family: 'Segoe UI', Arial, sans-serif !important;
 }
 h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
-/*  i tre livelli di titoli di streamlit assumono il colore bianco, vengono impostati con un grassetto marcato*/
+/*I tre livelli di titoli di streamlit assumono il colore bianco, vengono impostati con un grassetto marcato*/
 
 
-/* SCHERMATA DI LOGIN */
+/*SCHERMATA DI LOGIN */
 [data-testid="stForm"] {
-    /* imposta lo sfondo chiaro, gli angoli arrotondati e centra la scheda nella pagina */
+    /*Imposta lo sfondo chiaro, gli angoli arrotondati e centra la scheda nella pagina*/
     background-color: #f4f6f9 !important; border-radius: 12px !important;  
     margin: 60px auto !important; max-width: 900px !important; 
 }
 
-/*Colonna sinistra del Form, forza lo sfondo bianco */
+/*Colonna sinistra del Form, forza lo sfondo bianco*/
 [data-testid="stForm"] [data-testid="column"]:first-child { background-color: #ffffff !important; }
 
-/* Pannello della colonna di sinistra, imposta la spaziatura interna,
+/*Pannello della colonna di sinistra, imposta la spaziatura interna,
 l'altezza minima e lo centra verticalmente*/
 .login-left-panel { padding: 40px 30px; height: 100%; min-height: 380px; display: flex; 
                    flex-direction: column; justify-content: center; }
 
-/* Testo del pannello di sinistra, scritto di colore grigio, carattere 16 px,
+/*Testo del pannello di sinistra, scritto di colore grigio, carattere 16 px,
 interlinea 1.5 e in semigrassetto*/
 .login-desc { color: #4a5568 !important; font-size: 16px; line-height: 1.5; font-weight: 600; }
 
 /*Colonna destra del form, imposta la spaziatura interna*/
 [data-testid="stForm"] [data-testid="column"]:nth-child(2) { padding: 30px 40px !important; }
 
-/*Colonna destra del login, allinea gli elementi e crea una linea separatrice */
+/*Colonna destra del login, allinea gli elementi e crea una linea separatrice*/
 .login-right-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; 
                      border-bottom: 1px solid #ddd; padding-bottom: 15px; }
 
@@ -78,14 +76,14 @@ testo inserito all'interno della casella in nero e grassetto*/
 /*Limita la larghezza massima al 55% della colonna per le caselle di input*/
 [data-testid="stForm"] [data-testid="stTextInput"] { max-width: 55% !important; }
 
-/* Pulsante di conferma Login, testo bianco in grassetto, angoli arrotondati con 6 px,
+/*Pulsante di conferma Login, testo bianco in grassetto, angoli arrotondati con 6 px,
 spaziatura interna e margine superiore*/
 [data-testid="stForm"] button[kind="primary"] {
     color: #ffffff !important; border-radius: 6px !important; font-weight: bold !important; 
     padding: 12px !important; margin-top: 10px !important; 
 }
 
-/* DASHBOARD E INTERFACCIA PRINCIPALE*/
+/*DASHBOARD E INTERFACCIA PRINCIPALE*/
 /*Scheda KPI base: sfondo bianco, angoli arrotondati, spaziatura e margini dedicati,
 bordo superiore rosso e testo centrato*/
 .card-kpi { background-color: white !important; border-radius: 12px !important; padding: 20px 15px !important;
@@ -129,16 +127,15 @@ e margine verticale*/
 .metric-subtitle { color: white !important; font-size: 12px !important; font-style: italic !important; }
 
 
-/* Box Parametri Logistici*/
+/*Box Parametri Logistici*/
 /*Contenitore parametri logistici: sfondo grigio chiaro, angoli arrotondati,
-spaziatura interna dedicata, bordo sinistro grigio e margine verticale */
+spaziatura interna dedicata, bordo sinistro grigio e margine verticale*/
 .contract-box { background-color: #e2e8f0 !important; border-radius: 8px !important; 
                padding: 15px !important; border-left: 5px solid #7b8898 !important; 
                margin: 5px 0px !important; }
 
 /*Titolo del contenitore; carattere 13 px, scritto in grassetto,tutto maiuscolo
-e di colore grigio con un margine inferiore
-*/
+e di colore grigio con un margine inferiore*/
 .contract-title { font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; 
                  color: #4a5568 !important; margin-bottom: 5px !important; }
 
@@ -146,7 +143,7 @@ e di colore grigio con un margine inferiore
 .contract-value { font-size: 22px !important; font-weight: 900 !important; color: #1a2533 !important; }
 
 
-/* --- STILI GLOBALI BOTTONI APP PRINCIPALE --- */
+/*STILI GLOBALI BOTTONI APP PRINCIPALE*/
 /*Pulsante standard: sfondo bianco, testo blu scuro con carattere 12 px,
 scritto in grassetto e con una spaziatura interna dedicata, bordo grigio,
 angoli arrotondati e transazione fluida. 
@@ -168,13 +165,13 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
     background-color: #003366 !important; color: #ffffff !important; border: 2px solid #003366 !important; 
 }
 
-/*Al passaggio del mouse. pulsante principale: scurisce lo sfondo, testo e bordo bianco */
+/*Al passaggio del mouse. pulsante principale: scurisce lo sfondo, testo e bordo bianco*/
 .stButton > button[kind="primary"]:hover { 
     background-color: #002244 !important; color: #ffffff !important; border-color: #ffffff !important; 
 }
 
 
-/* STILE EXPANDER (MENU A COMPARSA) E CARRELLO */
+/*STILE EXPANDER (MENU A COMPARSA) E CARRELLO*/
 /*Riquadro del totale carrello: sfondo blu scuro, angoli arrotondati, spaziatura interna dedicata,
 bordo sinistro verde, margine verticale, layout flexbox*/
 .cart-total-box {
@@ -187,10 +184,10 @@ bordo sinistro verde, margine verticale, layout flexbox*/
 .cart-total-label { color: #ffffff !important; font-size: 18px !important; font-weight: bold !important; 
                    text-transform: uppercase !important;}
 
-/*Valore numerico del totale carrello: verde, carattere 28 px e spessore massimo.*/
+/*Valore numerico del totale carrello: verde, carattere 28 px e spessore massimo*/
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
-/* Stile dell'Expander (Il menu apribile) */
+/*Stile dell'Expander (Il menu apribile) */
 /*Contenitore del menù a scomparsa: sfondo bianco, angoli arrotondati e bordo grigio scuro*/
 [data-testid="stExpander"] { 
     background-color: white !important; 
@@ -205,7 +202,7 @@ bordo sinistro verde, margine verticale, layout flexbox*/
     color: #1a2533 !important; 
 }
 
-/* Forza il blu scuro per tutti i testi dentro il menù a scomparsa quando è aperto*/
+/*Forza il blu scuro per tutti i testi dentro il menù a scomparsa quando è aperto*/
 [data-testid="stExpanderDetails"] p, 
 [data-testid="stExpanderDetails"] span, 
 [data-testid="stExpanderDetails"] strong, 
@@ -213,7 +210,7 @@ bordo sinistro verde, margine verticale, layout flexbox*/
     color: #1a2533 !important;
 }
 
-/* STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
+/*STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
 /*Titolo principale della sidebar: carattere 30 px, spessore massimo e margine inferiore*/
 [data-testid="stSidebar"] h1 { font-size: 30px !important; font-weight: 900 !important; margin-bottom: 10px !important; }
 
@@ -222,7 +219,7 @@ bordo sinistro verde, margine verticale, layout flexbox*/
 
 /*Pulsante nella sidebar: sfondo blu scuro, testo bianco, carattere 16 px,
 scritto in grassetto, bordo rosso, angoli arrotondati, spaziatura interna dedicata,
-larghezza al 100% e transazione fluida.*/
+larghezza al 100% e transazione fluida*/
 [data-testid="stSidebar"] .stButton > button { background-color: #1a2533 !important; color: #ffffff !important; 
                                               border: 2px solid #DA291C !important; border-radius: 8px !important; 
                                               padding: 12px 15px !important; font-size: 16px !important; 
