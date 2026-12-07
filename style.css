@@ -5,7 +5,7 @@ elementi come marchi, menù tecnici e barra superiore.
 */
 #MainMenu {visibility: hidden !important;}  /* nasconde il menù a tre puntini*/
 footer {visibility: hidden !important;}     /* nasconde la scritta "made with streamlit" in fondo alla schermata */
-.stDeployButton {display: none !important;}  /* elimina il pullsante "Deploy" in alto a destra */
+.stDeployButton {display: none !important;}  /* elimina il pulsante "Deploy" in alto a destra */
 [data-testid="stHeader"] {     
     background-color: transparent !important; 
     z-index: 99999 !important;
@@ -24,7 +24,7 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
 /* Nasconde la catenella vicino ai titoli  */
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 
-/* NASCONDE I SIMBOLI IN ALTO A DESTRA DELLE TABELLE */
+/* nasconde i simboli in alto a destra delle tabelle*/
 [data-testid="stElementToolbar"] { display: none !important;}
 
 
@@ -86,7 +86,7 @@ spaziatura interna e margine superiore*/
 }
 
 /* DASHBOARD E INTERFACCIA PRINCIPALE*/
-/*Scheda KKPI base: sfondo bianco, angoli arrotondati, spaziatura e margini dedicati,
+/*Scheda KPI base: sfondo bianco, angoli arrotondati, spaziatura e margini dedicati,
 bordo superiore rosso e testo centrato*/
 .card-kpi { background-color: white !important; border-radius: 12px !important; padding: 20px 15px !important;
            margin: 10px 0px !important; border-top: 5px solid #DA291C !important; text-align: center !important;}
@@ -101,7 +101,7 @@ bordo superiore rosso e testo centrato*/
 .kpi-titolo { color: #7b8898 !important; font-size: 14px !important; font-weight: bold !important; 
              text-transform: uppercase !important; }
 
-/*Valore della scheda KPI: rosso, carattere 34 px, supergrassetto e margine verticale*/
+/*Valore della scheda KPI: rosso, carattere 34 px, spessore massimo e margine verticale*/
 .kpi-valore { color: #DA291C !important; font-size: 34px !important; font-weight: 900 !important; 
              margin: 8px 0px !important; } 
 
@@ -120,7 +120,7 @@ scritto in grassetto e in maiuscolo*/
 .metric-title { color: #ffffff !important; font-size: 14px !important; font-weight: bold !important; 
                text-transform: uppercase !important; }
 
-/*Valore numerico del riquadro delle metriche: giallo ambra, carattere 34 px, supergrassetto
+/*Valore numerico del riquadro delle metriche: giallo ambra, carattere 34 px, spessore massimo
 e margine verticale*/
 .metric-value { color: #ffc107 !important; font-size: 34px !important; font-weight: 900 !important; 
                margin: 8px 0px !important; } 
@@ -136,13 +136,13 @@ spaziatura interna dedicata, bordo sinistro grigio e margine verticale */
                padding: 15px !important; border-left: 5px solid #7b8898 !important; 
                margin: 5px 0px !important; }
 
-/*Titolo del contenitore; carattere 13 px, scritto in grassettom tutto maiuscolo
+/*Titolo del contenitore; carattere 13 px, scritto in grassetto,tutto maiuscolo
 e di colore grigio con un margine inferiore
 */
 .contract-title { font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; 
                  color: #4a5568 !important; margin-bottom: 5px !important; }
 
-/*Valore numerico/testuale del parametro: carattere 22 px, supergrassetto e scritto in blu scuro*/
+/*Valore numerico/testuale del parametro: carattere 22 px, spessore massimo e scritto in blu scuro*/
 .contract-value { font-size: 22px !important; font-weight: 900 !important; color: #1a2533 !important; }
 
 
@@ -183,11 +183,11 @@ bordo sinistro verde, margine verticale, layout flexbox*/
     justify-content: space-between !important; align-items: center !important; 
 }
 
-/*Etichetta del totale carrello: testo bianco, carattere 18 px, scritto in grasssetto e tutto maiuscolo*/
+/*Etichetta del totale carrello: testo bianco, carattere 18 px, scritto in grassetto e tutto maiuscolo*/
 .cart-total-label { color: #ffffff !important; font-size: 18px !important; font-weight: bold !important; 
                    text-transform: uppercase !important;}
 
-/*Valore numerico del totale carrello: verde, carattere 28 px e supergrassetto.*/
+/*Valore numerico del totale carrello: verde, carattere 28 px e spessore massimo.*/
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
 /* Stile dell'Expander (Il menu apribile) */
@@ -205,7 +205,7 @@ bordo sinistro verde, margine verticale, layout flexbox*/
     color: #1a2533 !important; 
 }
 
-/* Forza il blu scuro per tutti i testi dentro il menù a scomparsa quando  aperto*/
+/* Forza il blu scuro per tutti i testi dentro il menù a scomparsa quando è aperto*/
 [data-testid="stExpanderDetails"] p, 
 [data-testid="stExpanderDetails"] span, 
 [data-testid="stExpanderDetails"] strong, 
@@ -214,7 +214,7 @@ bordo sinistro verde, margine verticale, layout flexbox*/
 }
 
 /* STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
-/*Titolo principale della sidebar: carattere 30 px, supergrassetto e margine inferiore*/
+/*Titolo principale della sidebar: carattere 30 px, spessore massimo e margine inferiore*/
 [data-testid="stSidebar"] h1 { font-size: 30px !important; font-weight: 900 !important; margin-bottom: 10px !important; }
 
 /*Radio button nella sidebar: carattere 18 px, semigrassetto e spaziatura verticale*/
