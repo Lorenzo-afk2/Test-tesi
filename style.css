@@ -21,8 +21,6 @@ footer {visibility: hidden !important;}     /* nasconde la scritta "made with st
     opacity: 1 !important; 
 }
 
-/* -------------------------------------------------------- */
-
 /* Nasconde la catenella vicino ai titoli  */
 h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
 
@@ -88,7 +86,6 @@ spaziatura interna e margine superiore*/
 }
 
 /* DASHBOARD E INTERFACCIA PRINCIPALE*/
-
 /*Scheda KKPI base: sfondo bianco, angoli arrotondati, spaziatura e margini dedicati,
 bordo superiore rosso e testo centrato*/
 .card-kpi { background-color: white !important; border-radius: 12px !important; padding: 20px 15px !important;
@@ -133,7 +130,6 @@ e margine verticale*/
 
 
 /* Box Parametri Logistici*/
-
 /*Contenitore parametri logistici: sfondo grigio chiaro, angoli arrotondati,
 spaziatura interna dedicata, bordo sinistro grigio e margine verticale */
 .contract-box { background-color: #e2e8f0 !important; border-radius: 8px !important; 
@@ -150,9 +146,7 @@ e di colore grigio con un margine inferiore
 .contract-value { font-size: 22px !important; font-weight: 900 !important; color: #1a2533 !important; }
 
 
-
 /* --- STILI GLOBALI BOTTONI APP PRINCIPALE --- */
-
 /*Pulsante standard: sfondo bianco, testo blu scuro con carattere 12 px,
 scritto in grassetto e con una spaziatura interna dedicata, bordo grigio,
 angoli arrotondati e transazione fluida. 
@@ -181,7 +175,6 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
 
 
 /* STILE EXPANDER (MENU A COMPARSA) E CARRELLO */
-
 /*Riquadro del totale carrello: sfondo blu scuro, angoli arrotondati, spaziatura interna dedicata,
 bordo sinistro verde, margine verticale, layout flexbox*/
 .cart-total-box {
@@ -194,23 +187,25 @@ bordo sinistro verde, margine verticale, layout flexbox*/
 .cart-total-label { color: #ffffff !important; font-size: 18px !important; font-weight: bold !important; 
                    text-transform: uppercase !important;}
 
-
+/*Valore numerico del totale carrello: verde, carattere 28 px e supergrassetto.*/
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
 /* Stile dell'Expander (Il menu apribile) */
+/*Contenitore del menù a scomparsa: sfondo bianco, angoli arrotondati e bordo grigio scuro*/
 [data-testid="stExpander"] { 
     background-color: white !important; 
     border-radius: 8px !important; 
     border: 1px solid #cbd5e1 !important; 
 }
 
+/*Titolo intestazione menù a scomparsa: grassetto, carattere 16 px e blu scuro*/
 [data-testid="stExpander"] summary p { 
     font-weight: bold !important; 
     font-size: 16px !important; 
     color: #1a2533 !important; 
 }
 
-/* Forza il blu scuro per tutti i testi dentro il riquadro bianco */
+/* Forza il blu scuro per tutti i testi dentro il menù a scomparsa quando  aperto*/
 [data-testid="stExpanderDetails"] p, 
 [data-testid="stExpanderDetails"] span, 
 [data-testid="stExpanderDetails"] strong, 
@@ -219,15 +214,24 @@ bordo sinistro verde, margine verticale, layout flexbox*/
 }
 
 /* STILE SIDEBAR (NAVIGAZIONE E LOGOUT)*/
+/*Titolo principale della sidebar: carattere 30 px, supergrassetto e margine inferiore*/
 [data-testid="stSidebar"] h1 { font-size: 30px !important; font-weight: 900 !important; margin-bottom: 10px !important; }
+
+/*Radio button nella sidebar: carattere 18 px, semigrassetto e spaziatura verticale*/
 [data-testid="stSidebar"] .stRadio label p { font-size: 18px !important; font-weight: 600 !important; padding: 6px 0px; }
 
+/*Pulsante nella sidebar: sfondo blu scuro, testo bianco, carattere 16 px,
+scritto in grassetto, bordo rosso, angoli arrotondati, spaziatura interna dedicata,
+larghezza al 100% e transazione fluida.*/
 [data-testid="stSidebar"] .stButton > button { background-color: #1a2533 !important; color: #ffffff !important; 
                                               border: 2px solid #DA291C !important; border-radius: 8px !important; 
                                               padding: 12px 15px !important; font-size: 16px !important; 
                                               font-weight: bold !important; width: 100% !important; 
                                               transition: all 0.3s ease !important; 
                                              }
+
+/*Al passaggio del mouse, pulsante sidebar: sfondo e bordo diventano di colore rosso,
+testo bianco e sollevamento verticale di 2 px*/
 [data-testid="stSidebar"] .stButton > button:hover { background-color: #DA291C !important; color: #ffffff !important;
                                                     border-color: #DA291C !important; 
                                                     transform: translateY(-2px) !important; 
