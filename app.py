@@ -82,19 +82,24 @@ if 'inventario' not in st.session_state:
         })
     }
 
+# Schermata LOGIN
+# Mostra il modulo di autenticazione solo finchè l'utente non ha effettuato l'accesso
 if not st.session_state['autenticato']:
     st.markdown("<br><br>", unsafe_allow_html=True)
-    
+
+    # Costruisce il modulo di login suddiviso in due colonne proporzionate
     with st.form("login_form"):
         col_left, col_right = st.columns([1.2, 2])
-        
+
+        # Colonna sinistra: pannello informativo formattato tramite style.css
         with col_left:
             st.markdown("""
                 <div class="login-left-panel">
                     <div class="login-desc">Portale Ottimizzazione Scorte & Riordino Lotti</div>
                 </div>
             """, unsafe_allow_html=True)
-            
+
+        # Colonna destra: intestazione, campi credenziali e pulsante di invio
         with col_right:
             st.markdown("""
                 <div class="login-right-header">
@@ -106,14 +111,16 @@ if not st.session_state['autenticato']:
             password = st.text_input("Chiave di Sicurezza (PIN / Password)", type="password", value="")
             
             submitted = st.form_submit_button("Accedi allo store")
-            
+
+        # Verifica delle credenziali alla pressione del pulsante 
         if submitted:
             if username == "IT-07100-SASSARI" and password == "RistoranteSS":
                 st.session_state['autenticato'] = True
-                st.rerun() 
+                st.rerun() # Ricarica la pagina per aprire subito la dashboard 
             else:
                 st.error("❌ Credenziali errate. Riprova.")
-    
+
+    # Blocca l'esecuzione del resto del codice finchè non vengono inserite le credenziali corrette
     st.stop() 
 
 
