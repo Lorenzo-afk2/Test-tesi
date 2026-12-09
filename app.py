@@ -250,7 +250,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("---")
 
-    #1. Selezione reparto e prodotto da analizzare
+    #6.1 Selezione reparto e prodotto da analizzare
     st.markdown("### 1. Seleziona l'articolo da analizzare")
     
     col_rep, col_prod = st.columns(2)
@@ -262,7 +262,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     prezzo_base = prezzi_prodotti[prodotto_scelto] # prezzo unitario a scatola
 
-    #2. Estrazione statistiche storiche e lettura giacenza attuale
+    #6.2 Estrazione statistiche storiche e lettura giacenza attuale
     df_storico = genera_database_simulato(prodotto_scelto)
     calc_d_media = df_storico['Domanda_Scatole'].mean()    # Domanda media giornaliera
     calc_sigma = df_storico['Domanda_Scatole'].std()    # Deviazione standard della domanda 
@@ -274,7 +274,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     giacenza_attuale = int(riga_prodotto['Scatole'].values[0]) if not riga_prodotto.empty else 0
 
 
-    #3. Pannello parametri del modello matematico
+    #6.3 Pannello parametri del modello matematico
     st.markdown("---")
     st.markdown("### 2. Parametri del Modello Matematico")
     st.info("💡 **Modalità Analitica:** Per calcolare un lotto economico realistico sui prodotti deperibili, il sistema applica il **Vincolo della Shelf Life**: l'EOQ teorico viene ridotto matematicamente se i giorni di copertura dell'ordine superano i giorni di vita utile del prodotto.")
@@ -316,7 +316,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
             input_shelf_life = 99999 # valore fittizzio per disattivare il vincolo sui non deperibili
 
 
-    #4. Calcoli algoritmo EOQ & ROP con vincolo di SHELF LIFE
+    #6.4. Calcoli algoritmo EOQ & ROP con vincolo di SHELF LIFE
     # Associa il livello di servizio scelto al rispettivo coefficiente statistico z-score
     z_scores = {90: 1.28, 95: 1.65, 99: 2.33}
     z = z_scores[livello_servizio]
@@ -356,7 +356,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
         messaggio_ordine = f"✅ **REGOLARE:** La giacenza attuale ({giacenza_attuale}) è superiore al Livello di Riordino ({int(rop)}). Nessun ordine necessario."
 
 
-    #5. Visualizzazione risultati matematici (Schede KPI)
+    #6.5 Visualizzazione risultati matematici (Schede KPI)
     st.markdown("<br>", unsafe_allow_html=True)
     st.subheader("Risultati Algoritmo EOQ, ROP & SAFETY STOCK")
     
@@ -371,7 +371,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("---")
 
-    #6. Compilazione ordine finale e aggiunta al carrello
+    #6.6 Compilazione ordine finale e aggiunta al carrello
     st.markdown("### 3. Azione e Carrello")
 
     # Mostra l'avviso operativo con stile giallo (allerta) o blu (situazione regolare)
