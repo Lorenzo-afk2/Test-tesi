@@ -123,9 +123,8 @@ if not st.session_state['autenticato']:
     # Blocca l'esecuzione del resto del codice finchè non vengono inserite le credenziali corrette
     st.stop() 
 
-
-
 # 3. DATI IN MEMORIA E RANGE DI CONSUMO
+# Catalogo completto degli articoli suddivisi per reparto
 catalogo_prodotti = {
     "❄️ Congelato": ["Hamburger di Manzo 4:1", "Hamburger di Manzo 7:1", "Hamburger di manzo 10:1", "Mc Fries", "McNugget di pollo"],
     "🥬 Fresco": ["Insalata Iceberg", "Insalata Batavia", "Mela", "Ananas", "Actimel"],
@@ -133,17 +132,27 @@ catalogo_prodotti = {
     "🧹 Operativo": ["Filtri friggitrici", "Guanti in nitrile", "Sgrassatore Superfici", "Sgrassatore Pavimenti", "Stracci Banda Rossa"]
 }
 
+# Listino prezzi unitari per singola scatola in euro, raggruppati per reparto
 prezzi_prodotti = {
+    # Congelato
     "Hamburger di Manzo 4:1": 70.00, "Hamburger di Manzo 7:1": 80.00, "Hamburger di manzo 10:1": 85.00, "Mc Fries": 50.00, "McNugget di pollo": 55.00,
+    # Fresco
     "Insalata Iceberg": 30.00, "Insalata Batavia": 35.00, "Mela": 15.00, "Ananas": 6.00, "Actimel": 20.00,
+    # Secco
     "Buste Manici": 45.00, "Buste A": 35.00, "Bicchieri 0.5": 55.00, "Bicchieri 0.4": 50.00, "Box Happy Meal": 70.00,
+    # Operativo
     "Filtri friggitrici": 60.00, "Guanti in nitrile": 15.00, "Sgrassatore Superfici": 55.00, "Sgrassatore Pavimenti": 60.00, "Stracci Banda Rossa": 30.00
 }
 
+# Fasce di consumo giornaliero (min, max scatole) usate come base per la simulazione storica
 range_consumi = {
+    # Congelato
     "Hamburger di Manzo 4:1": (2, 10), "Hamburger di Manzo 7:1": (11, 20), "Hamburger di manzo 10:1": (21, 30), "Mc Fries": (15, 25), "McNugget di pollo": (10, 15),
+    # Fresco
     "Insalata Iceberg": (9, 14), "Insalata Batavia": (8, 13), "Mela": (4, 11), "Ananas": (3, 10), "Actimel": (6, 12),
+    # Secco
     "Buste Manici": (1, 3), "Buste A": (2, 4), "Bicchieri 0.5": (3, 5), "Bicchieri 0.4": (4, 6), "Box Happy Meal": (5, 10),
+    # Operativo
     "Filtri friggitrici": (5, 10), "Guanti in nitrile": (2, 5), "Sgrassatore Superfici": (1, 7), "Sgrassatore Pavimenti": (2, 6), "Stracci Banda Rossa": (3, 8)
 }
 
