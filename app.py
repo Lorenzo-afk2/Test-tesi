@@ -1,42 +1,49 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import math
-import os
-import plotly.express as px
+import streamlit as st        # Framework per l'interfaccia web interattiva
+import pandas as pd        # Gestione tabelle e analisi dei dati
+import numpy as np        # Statistica e calcoli numerici
+import math        # Funzioni matematiche 
+import os        # Controllo presenza file locali, style.css
+import plotly.express as px        # Creazione grafici interattivi dello storico consumi
 
 # 1. SETUP INIZIALE E COLLEGAMENTO CSS
+# Configura titolo della scheda, layout a schermo intero e sidebar aperta all'avvio
 st.set_page_config(page_title="HAVIConnect - Store", layout="wide", initial_sidebar_state="expanded")
 
+# Carica il file style.css, se presente nella directory del progetto
 if os.path.exists("style.css"):
     with open("style.css") as f:
         st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
 
 
 # 2. SISTEMA DI AUTENTICAZIONE E MEMORIA (Carrello & Inventario)
+# Inizializzazione delle variabili di sessione per mantenere lo stato tra i caricamenti
 if 'autenticato' not in st.session_state:
-    st.session_state['autenticato'] = False
+    st.session_state['autenticato'] = False        # Stato di accesso dell'utente
 
 if 'carrello' not in st.session_state:
-    st.session_state['carrello'] = []
+    st.session_state['carrello'] = []        # Lista degli articoli aggiunti all'ordine
 
 if 'mostra_carrello' not in st.session_state:
-    st.session_state['mostra_carrello'] = False
+    st.session_state['mostra_carrello'] = False        # Visibilità del riepilogo carrello
 
 if 'mostra_add_prodotto' not in st.session_state:
-    st.session_state['mostra_add_prodotto'] = False
+    st.session_state['mostra_add_prodotto'] = False        # Visibilità del modulo aggiunta prodotto
 
 if 'mostra_del_prodotto' not in st.session_state:
-    st.session_state['mostra_del_prodotto'] = False
+    st.session_state['mostra_del_prodotto'] = False        # Visibilità del modulo eliminazione prodotto
 
+# Funzioni di callback, collegati ai relativi pulsanti tramite il parametro on_click
 def toggle_carrello():
+    # Apre o chiude il pannello di rieilogo del carrello
     st.session_state['mostra_carrello'] = not st.session_state['mostra_carrello']
 
 def toggle_add_prodotto():
+    # Apre o chiude il pannello di inserimento e chiude automaticamente quello di cancellazione
     st.session_state['mostra_add_prodotto'] = not st.session_state['mostra_add_prodotto']
     st.session_state['mostra_del_prodotto'] = False
 
 def toggle_del_prodotto():
+    # Apre o chiude il pannello di cancellazione e chiude automaticamenrte quello di inserimento
     st.session_state['mostra_del_prodotto'] = not st.session_state['mostra_del_prodotto']
     st.session_state['mostra_add_prodotto'] = False
 
