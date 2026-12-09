@@ -48,26 +48,32 @@ def toggle_del_prodotto():
     st.session_state['mostra_add_prodotto'] = False
 
 # Inizializzazione Inventario modificabile
+# Salva in sessione il database iniziale delle giacenze, diviso in 4 DataFrame Pandas
+# Uno per reparto, così da mantenere in memoria le modifiche effettuate dall'utente
 if 'inventario' not in st.session_state:
     st.session_state['inventario'] = {
+        # Reparto prodotti surgelati
         "❄️ Congelato": pd.DataFrame({
             "Prodotto": ["Hamburger di Manzo 4:1", "Hamburger di Manzo 7:1", "Hamburger di manzo 10:1", "Mc Fries", "McNugget di pollo"],
             "Scatole": [45, 32, 50, 80, 20],
             "Interni": [2, 1, 0, 4, 1],
             "Stato": ["🟢 Regolare", "🟢 Regolare", "🟢 Regolare", "🟢 Regolare", "🟡 Attenzione"]
         }),
+        # Reparto prodotti freschi ad alta deperibilità
         "🥬 Fresco": pd.DataFrame({
             "Prodotto": ["Insalata Iceberg", "Insalata Batavia", "Mela", "Ananas", "Actimel"],
             "Scatole": [5, 8, 12, 4, 10],
             "Interni": [3, 0, 2, 1, 0],
             "Stato": ["🔴 Critico", "🟡 Attenzione", "🟢 Regolare", "🔴 Critico", "🟢 Regolare"]
         }),
+        # Reparto packaging e materiale secco non deperibile
         "📦 Secco": pd.DataFrame({
             "Prodotto": ["Buste Manici", "Buste A", "Bicchieri 0.5", "Bicchieri 0.4", "Box Happy Meal"],
             "Scatole": [80, 120, 25, 40, 60],
             "Interni": [10, 5, 2, 8, 1],
             "Stato": ["🟢 Regolare", "🟢 Regolare", "🟢 Regolare", "🟢 Regolare", "🟢 Regolare"]
         }),
+        # Reparto materiale di pulizia e consumabili operativi
         "🧹 Operativo": pd.DataFrame({
             "Prodotto": ["Filtri friggitrici", "Guanti in nitrile", "Sgrassatore Superfici", "Sgrassatore Pavimenti", "Stracci Banda Rossa"],
             "Scatole": [8, 2, 5, 4, 15],
