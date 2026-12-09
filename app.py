@@ -240,7 +240,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     L = 3.0  # Lead Time di consegna del fornitore (giorni)
     costo_ordine = 50.0 # Costo fisso trasporto per singolo ordine in euro
 
-    # 0. PARAMETRI CONTRATTUALI BLOCCATI (EXPANDER IN CIMA)
+    # 0. Parametri contrattuali bloccati, riquadro richiudibile in cima
     with st.expander("📊 Parametri Logistici (Bloccati da Direzione)", expanded=False):
         col_c1, col_c2 = st.columns(2)
         with col_c1:
@@ -250,62 +250,70 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("---")
 
-    #1. SELEZIONE PRODOTTO E PARAMETRI VARIABILI
+    #1. Selezione reparto e prodotto da analizzare
     st.markdown("### 1. Seleziona l'articolo da analizzare")
     
     col_rep, col_prod = st.columns(2)
     with col_rep:
         reparto_scelto = st.selectbox("Seleziona il Reparto", list(catalogo_prodotti.keys()))
     with col_prod:
+        # Il secondo menù si aggiorna dinamicamente in base al reparto scelto
         prodotto_scelto = st.selectbox("Seleziona il Prodotto", catalogo_prodotti[reparto_scelto])
 
-    prezzo_base = prezzi_prodotti[prodotto_scelto]
+    prezzo_base = prezzi_prodotti[prodotto_scelto] # prezzo unitario a scatola
 
-    #2. ESTRAZIONE DATI STORICI E GIACENZA
+    #2. Estrazione statistiche storiche e lettura giacenza attuale
     df_storico = genera_database_simulato(prodotto_scelto)
-    calc_d_media = df_storico['Domanda_Scatole'].mean()
-    calc_sigma = df_storico['Domanda_Scatole'].std()
-    calc_D_annua = calc_d_media * 365
+    calc_d_media = df_storico['Domanda_Scatole'].mean()    # Domanda media giornaliera
+    calc_sigma = df_storico['Domanda_Scatole'].std()    # Deviazione standard della domanda 
+    calc_D_annua = calc_d_media * 365    # Domanda annua stimata
 
+    # Interroga l'inventario in memoria per recuperare le scatole disponibili del prodotto
     df_inventario_reparto = st.session_state['inventario'][reparto_scelto]
     riga_prodotto = df_inventario_reparto[df_inventario_reparto['Prodotto'] == prodotto_scelto]
     giacenza_attuale = int(riga_prodotto['Scatole'].values[0]) if not riga_prodotto.empty else 0
 
 
-    #3. PANNELLO DI INSERIMENTO DATI (UTENTE)
+    #3. Pannello parametri del modello matematico
     st.markdown("---")
     st.markdown("### 2. Parametri del Modello Matematico")
     st.info("💡 **Modalità Analitica:** Per calcolare un lotto economico realistico sui prodotti deperibili, il sistema applica il **Vincolo della Shelf Life**: l'EOQ teorico viene ridotto matematicamente se i giorni di copertura dell'ordine superano i giorni di vita utile del prodotto.")
     
     col_in1, col_in2, col_in3 = st.columns(3)
-    
+
+    # Colonna 1: Variabili di domanda, precompilate dallo storico ma modificabili per simulazioni
     with col_in1:
         st.markdown("**Variabili di Domanda**")
         input_D = st.number_input("Domanda Annua (D)", value=int(calc_D_annua), step=50)
         input_d = st.number_input("Domanda Media (d) [al giorno]", value=float(round(calc_d_media, 2)), step=1.0)
-        
+
+    # Colonna 2: Variabili di costo, ordine fisso, mantenimento e rischio scadenza/smaltimento
     with col_in2:
         st.markdown("**Variabili di Costo**")
         input_S = st.number_input("Costo di Setup/Ordine (S) [€]", value=50.0, step=5.0, disabled=True)
-        
+
+        # Costo di mantenimento (H): 25% del prezzo per il congelato, 10% per gli altri reparti
         tasso_H = 0.25 if reparto_scelto == "❄️ Congelato" else 0.10
         costo_mantenimento_default = float(round(prezzo_base * tasso_H, 2))
         input_H = st.number_input("Costo Mantenimento (H) [€/scatola/anno]", value=costo_mantenimento_default, step=0.5)
-        
+
+        # Rischio scarto/smaltimento predefinito: 25% Fresco, 2% Congelato, 0% non deperibili 
         tasso_spoilage_perc = 25.0 if reparto_scelto == "🥬 Fresco" else (2.0 if reparto_scelto == "❄️ Congelato" else 0.0)
         input_spoilage_perc = st.number_input("Rischio Scadenza e Smaltimento [% sul prezzo]", value=tasso_spoilage_perc, step=1.0)
 
+    # Colonna 3: Variabili logistiche, variabilità e vincolo di shelf life
     with col_in3:
         st.markdown("**Variabili Logistiche e Variabilità**")
         input_L = st.number_input("Lead Time (L) [giorni]", value=3.0, step=1.0, disabled=True)
         input_sigma = st.number_input("Variabilità Domanda (σ)", value=float(round(calc_sigma, 2)), step=0.1)
-        livello_servizio = st.selectbox("Livello di Servizio per Z-Score", [90, 95, 99], index=1)
-        
+        livello_servizio = st.selectbox("Livello di Servizio per Z-Score", [90, 95, 99], index=1) # predefinito: 95%
+
+        # Applica il campo shelf life solo ai reparti deperibili, 5 gg fresco, 90 gg congelato
         if reparto_scelto in ["🥬 Fresco", "❄️ Congelato"]:
             shelf_life_default = 5 if reparto_scelto == "🥬 Fresco" else 90
             input_shelf_life = st.number_input("Scadenza Massima [Giorni]", value=int(shelf_life_default), step=1)
         else:
-            input_shelf_life = 99999
+            input_shelf_life = 99999 # valore fittizzio per disattivare il vincolo sui non deperibili
 
 
     #4. CALCOLI ALGORITMO EOQ & ROP CON VINCOLO DI SHELF LIFE
