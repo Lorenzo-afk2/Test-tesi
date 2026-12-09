@@ -316,31 +316,36 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
             input_shelf_life = 99999 # valore fittizzio per disattivare il vincolo sui non deperibili
 
 
-    #4. CALCOLI ALGORITMO EOQ & ROP CON VINCOLO DI SHELF LIFE
+    #4. Calcoli algoritmo EOQ & ROP con vincolo di SHELF LIFE
+    # Associa il livello di servizio scelto al rispettivo coefficiente statistico z-score
     z_scores = {90: 1.28, 95: 1.65, 99: 2.33}
     z = z_scores[livello_servizio]
 
+    # Calcola la Scorta di Sicurezza (SS) e Livello di Riordino (ROP)
     scorta_sicurezza = z * input_sigma * math.sqrt(input_L)
     rop = (input_d * input_L) + scorta_sicurezza
-    
+
+    # Converte il rischio scarto (%) in costo unitario in euro e lo somma al costo di mantenimento (H)
     valore_spoilage_euro = prezzo_base * (input_spoilage_perc / 100.0)
     H_totale = input_H + valore_spoilage_euro
-    
+
+    # Calcola l'EOQ teorico evitando possibili divisioni per zero
     if H_totale > 0:
         eoq_teorico = math.sqrt((2 * input_D * input_S) / H_totale)
     else:
         eoq_teorico = 0
-        
+
+    # Verifica se i giorni di copertura dell'EOQ superanola scadenza massima (Shelf Life) 
     giorni_copertura_eoq = eoq_teorico / input_d if input_d > 0 else 0
     vincolo_applicato = False
 
     if giorni_copertura_eoq > input_shelf_life:
-        eoq_corretto = input_d * input_shelf_life
+        eoq_corretto = input_d * input_shelf_life # riduce il lotto alla quantità smaltibile prima della scadenza
         vincolo_applicato = True
     else:
         eoq_corretto = eoq_teorico
 
-    # Logica decisionale e suggerimento d'ordine
+    # Confronta giacenza attuale e ROP per generare il suggerimento operativo  
     if giacenza_attuale <= rop:
         ordine_suggerito = int(eoq_corretto)
         stato_giacenza = "inferiore" if giacenza_attuale < int(rop) else "uguale"
@@ -351,12 +356,13 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
         messaggio_ordine = f"✅ **REGOLARE:** La giacenza attuale ({giacenza_attuale}) è superiore al Livello di Riordino ({int(rop)}). Nessun ordine necessario."
 
 
-    #5. VISUALIZZAZIONE RISULTATI MATEMATICI
+    #5. Visualizzazione risultati matematici (Schede KPI)
     st.markdown("<br>", unsafe_allow_html=True)
     st.subheader("Risultati Algoritmo EOQ, ROP & SAFETY STOCK")
     
     col_kpi1, col_kpi2, col_kpi3 = st.columns(3)
     with col_kpi1:
+        # Mostra l'EOQ finale e segnala nel sottotitolo l'eventuale riduzione dovuta alla scadenza
         st.markdown(f"""<div class="card-kpi card-kpi-green"><div class="kpi-titolo">Lotto Economico (EOQ)</div><div class="kpi-valore">{int(eoq_corretto)}</div><div class="kpi-dettaglio">{"(Limitato dalla Scadenza)" if vincolo_applicato else "Quantità ottimale d'ordine"}</div></div>""", unsafe_allow_html=True)
     with col_kpi2:
         st.markdown(f"""<div class="card-kpi"><div class="kpi-titolo">Scorta Sicurezza (SS)</div><div class="kpi-valore">{int(scorta_sicurezza)}</div><div class="kpi-dettaglio">Copertura variabilità</div></div>""", unsafe_allow_html=True)
@@ -365,14 +371,16 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("---")
 
-    #6. COMPILAZIONE ORDINE FINALE
+    #6. Compilazione ordine finale e aggiunta al carrello
     st.markdown("### 3. Azione e Carrello")
-    
+
+    # Mostra l'avviso operativo con stile giallo (allerta) o blu (situazione regolare)
     if giacenza_attuale <= rop:
         st.warning(messaggio_ordine)
     else:
         st.info(messaggio_ordine)
 
+    # Campi per confermare o modificare la quantità suggerita, prezzo unitario bloccato
     col_qta, col_prz = st.columns(2)
     with col_qta:
         quantita_ordine = st.number_input("Quantità definitiva da ordinare (Scatole)", min_value=0, value=ordine_suggerito, step=1)
@@ -381,7 +389,8 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
 
     st.markdown("<br>", unsafe_allow_html=True)
     col_add, col_view = st.columns(2)
-    
+
+    # Aggiunge l'articolo alla distinta in sessione e apre automaticamente il riepilogo
     with col_add:
         if st.button("AGGIUNGI ALL'ORDINE", type="primary"):
             if quantita_ordine > 0:
@@ -391,13 +400,14 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
                     "Quantità": quantita_ordine,
                     "Prezzo Unit.": f"{prezzo_unitario:.2f} €",
                     "Totale": quantita_ordine * prezzo_unitario,
-                    "Livello_Servizio": livello_servizio # SALVA IL LIVELLO SCELTO
+                    "Livello_Servizio": livello_servizio # Salvato per il calcolo del KPI medio in HomePage
                 })
                 st.session_state['mostra_carrello'] = True
                 st.success(f"Dato acquisito. {quantita_ordine} scatole di '{prodotto_scelto}' in distinta.")
             else:
                 st.warning("La quantità da ordinare è 0. Impossibile aggiungere al carrello.")
-            
+
+    # Pulsante di apertura/chiusura manuale del carrello tramite callback
     with col_view:
         st.button("RIEPILOGO ORDINE E CARRELLO", on_click=toggle_carrello)
 
