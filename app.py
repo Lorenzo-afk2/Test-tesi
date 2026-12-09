@@ -189,6 +189,7 @@ def genera_database_simulato(nome_prodotto):
 # 4. SIDEBAR - MENU DI NAVIGAZIONE
 st.sidebar.title("Menu Principale")
 
+# Menù a scelta singola per navigare tra le quattro sezioni dell'applicativo
 pagina_selezionata = st.sidebar.radio(
     "",
     ["🏠 Home Page", "📦 Compilazione Ordine", "📋 Inventario", "📊 Consumazioni Effettuate"]
@@ -196,6 +197,7 @@ pagina_selezionata = st.sidebar.radio(
 
 st.sidebar.markdown("---")
 
+# Pulsante di disconnessione: azzera lo stato di accesso e riporta alla schermata di login
 if st.sidebar.button("🚪 Log out"):
     st.session_state['autenticato'] = False
     st.rerun()
@@ -207,7 +209,8 @@ if pagina_selezionata == "🏠 Home Page":
     st.markdown("#### Benvenuto nel sistema di gestione logistica. Seleziona un modulo dal menu laterale per iniziare.")
     st.markdown("---")
     
-    # CALCOLO DEL LIVELLO DI SERVIZIO
+    # Calcola il livello di servizio medio dagli articoli pesenti nel carrello
+    # se il carrello è vuoto, imposta il valore standard predefinito del 95.0%
     if len(st.session_state['carrello']) > 0:
         livelli_salvati = [item.get("Livello_Servizio", 95) for item in st.session_state['carrello']]
         livello_medio = sum(livelli_salvati) / len(livelli_salvati)
@@ -216,7 +219,7 @@ if pagina_selezionata == "🏠 Home Page":
 
     st.subheader("Stato Operativo Ristorante")
     
-    # CENTRAGGIO DEL KPI (1 spazio vuoto a sx, 1 spazio centrale, 1 spazio vuoto a dx)
+    # Centra la schda KPI usando tre colonne uguali, laterali vuote e KPI al centro
     col_vuota_sx, col_centro, col_vuota_dx = st.columns([1, 1, 1])
     
     with col_centro:
@@ -233,9 +236,9 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     
     st.markdown("## Compilazione ordine - Modello EOQ, ROP & SAFETY STOCK")
     
-    # Parametri operativi Base per modello EOQ
-    L = 3.0  # Lead Time di consegna
-    costo_ordine = 50.0 
+    # Parametri contrattuali di base fissati dalla Direzione
+    L = 3.0  # Lead Time di consegna del fornitore (giorni)
+    costo_ordine = 50.0 # Costo fisso trasporto per singolo ordine in euro
 
     # 0. PARAMETRI CONTRATTUALI BLOCCATI (EXPANDER IN CIMA)
     with st.expander("📊 Parametri Logistici (Bloccati da Direzione)", expanded=False):
