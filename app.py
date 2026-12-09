@@ -607,20 +607,22 @@ elif pagina_selezionata == "📊 Consumazioni Effettuate":
     st.markdown("Analizza le vendite e i consumi elaborati dal sistema. I dati mostrano l'andamento degli ultimi **3 anni** (1095 giorni).")
     
     st.markdown("---")
-    
+
+    # Selezione articolo e calcolo KPI storici 
     col_rep, col_prod = st.columns(2)
     with col_rep:
         reparto_analisi = st.selectbox("Seleziona il Reparto", list(catalogo_prodotti.keys()), key="rep_analisi")
     with col_prod:
         prodotto_analisi = st.selectbox("Seleziona il Prodotto", catalogo_prodotti[reparto_analisi], key="prod_analisi")
 
+    # Recupera lo storico triennale simulato e calcola media e picco massimo giornaliero
     df_consumi = genera_database_simulato(prodotto_analisi)
-    
     media_giornaliera = df_consumi['Domanda_Scatole'].mean()
     picco_massimo = df_consumi['Domanda_Scatole'].max()
 
     st.markdown("<br>", unsafe_allow_html=True)
-    
+
+    # Schede KPI affiancate, formattate tramite la classe .metric-box in style.css
     col_m1, col_m2 = st.columns(2)
     with col_m1:
         st.markdown(f"""
@@ -641,9 +643,11 @@ elif pagina_selezionata == "📊 Consumazioni Effettuate":
         
     st.markdown("---")
 
+    # Ricerca dei consumi per singola data
     st.markdown("### 🗓️ Ricerca Consumi per Singola Data")
     st.markdown(f"Verifica quante scatole di **{prodotto_analisi}** sono state consumate in un giorno specifico.")
-    
+
+    # Calendario vincolato all'intervallo degli ultimi 1.095 giorni/3 anni
     col_data, col_btn_cerca, _ = st.columns([1, 1, 2])
     with col_data:
         data_ricerca = st.date_input("Seleziona la data:", 
@@ -655,6 +659,7 @@ elif pagina_selezionata == "📊 Consumazioni Effettuate":
         st.markdown("<br>", unsafe_allow_html=True) 
         cerca_giorno = st.button("🔍 CERCA CONSUMAZIONI")
 
+    # Filtra il DataFrame sulla data scelta e mostra il consumo rilevato
     if cerca_giorno:
         data_match = pd.to_datetime(data_ricerca)
         risultato = df_consumi[df_consumi['Data'].dt.date == data_match.date()]
@@ -666,21 +671,28 @@ elif pagina_selezionata == "📊 Consumazioni Effettuate":
             st.error(f"⚠️ Nessun dato disponibile per il giorno {data_ricerca.strftime('%d/%m/%Y')}.")
 
     st.markdown("---")
-    
+
+    # Grafico interattivo dell'andamento temporale (Plotly)
     st.markdown("### 📈 Andamento Temporale (Trend Vendite)")
     
     fig = px.line(df_consumi, x='Data', y='Domanda_Scatole', title=f"Trend Consumazioni: {prodotto_analisi}")
     fig.update_layout(
-        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        font_color="#ffffff", margin=dict(l=20, r=20, t=40, b=20),
-        xaxis_title="Data", yaxis_title="Quantità (Scatole)"
+        plot_bgcolor="rgba(0,0,0,0)",     # Sfondo trasparente per integrarsi con il tema scuro 
+        paper_bgcolor="rgba(0,0,0,0)",
+        font_color="#ffffff", 
+        margin=dict(l=20, r=20, t=40, b=20),
+        xaxis_title="Data", 
+        yaxis_title="Quantità (Scatole)"
     )
-    fig.update_traces(line_color="#DA291C", line_width=2)
+    fig.update_traces(line_color="#DA291C", line_width=2)    # Linea rossa
     st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("---")
+
+    # Registro giornaliero completo (tabella grezza richiudibile)
     st.markdown("### 🗄️ Database Grezzo (Registro Giornaliero)")
-    
+
+    # Ordina i record dal giorno più recente e converte la data nel formato italiano (gg/mm/aaaa)
     df_ordinato = df_consumi[['Data', 'Domanda_Scatole']].sort_values(by="Data", ascending=False)
     df_ordinato['Data'] = df_ordinato['Data'].dt.strftime('%d/%m/%Y')
     
