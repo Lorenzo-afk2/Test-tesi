@@ -412,13 +412,16 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
         st.button("RIEPILOGO ORDINE E CARRELLO", on_click=toggle_carrello)
 
 
-    #7. CARRELLO E GESTIONE
-
+#7. Riepilogo carrello e gestione trasmissione ordine
+# Mostra la distinta solo quando il flag di visibilità in sessione è attivo
 if st.session_state['mostra_carrello']:
         st.markdown("---")
         st.markdown("## Riepilogo Ordine in Corso")
 
+        # Verifica che il carrello contenga almeno un articlo prima di generare la tabella
         if len(st.session_state['carrello']) > 0:
+
+            # Intestazione della tabella riepilogativa suddivisa in 6 colonne proporzionate
             c_h1, c_h2, c_h3, c_h4, c_h5, c_h6 = st.columns([0.5, 1.8, 2.8, 1.2, 1.4, 1.8])
             c_h1.markdown("**N.**")
             c_h2.markdown("**Reparto**")
@@ -428,6 +431,7 @@ if st.session_state['mostra_carrello']:
             c_h6.markdown("**Azione**")
             st.markdown("<hr style='margin-top: 5px; margin-bottom: 5px; border-color: #334155;'>", unsafe_allow_html=True)
 
+            # Genera una riga per ciascun articolo salvato in sessione
             for i, item in enumerate(st.session_state['carrello']):
                 c1, c2, c3, c4, c5, c6 = st.columns([0.5, 1.8, 2.8, 1.2, 1.4, 1.8])
                 c1.markdown(f"<div style='margin-top: 10px;'>{i + 1}</div>", unsafe_allow_html=True)
@@ -436,12 +440,14 @@ if st.session_state['mostra_carrello']:
                 c4.markdown(f"<div style='margin-top: 10px;'>{item['Quantità']}</div>", unsafe_allow_html=True)
                 c5.markdown(f"<div style='margin-top: 10px;'>{item['Prezzo Unit.']}</div>", unsafe_allow_html=True)
 
+                # Pulsante di rimozione singola voce 
                 with c6:
                     if st.button("🗑️ Rimuovi", key=f"del_cart_row_{i}"):
                         st.session_state['carrello'].pop(i)
-                        st.rerun()
+                        st.rerun() # Ricarica subitto la pagina per aggiornare tabella e totale
                 st.markdown("<hr style='margin-top: 0px; margin-bottom: 5px; border-color: #1a2533;'>", unsafe_allow_html=True)
 
+            # Calcola il totale complessivo della distinta e lo mostra nel box riepilogativo
             totale_complessivo = sum([item["Totale"] for item in st.session_state['carrello']])
 
             st.markdown(f"""
@@ -453,17 +459,18 @@ if st.session_state['mostra_carrello']:
 
             st.markdown("<br>", unsafe_allow_html=True)
 
+            # Pulsanti finali per svuotare la distinta o simulare l'invio dell'ordine
             col_btn_clear, col_btn_submit = st.columns(2)
 
             with col_btn_clear:
                 if st.button("CANCELLA TUTTO L'ORDINE"):
-                    st.session_state['carrello'] = []
+                    st.session_state['carrello'] = [] 
                     st.rerun()
 
             with col_btn_submit:
                 if st.button("TRASMETTI ORDINE AD HAVI", type="primary"):
                     st.success("Protocollo approvato. Ordine trasmesso con successo ai sistemi HAVI.")
-                    st.session_state['carrello'] = []
+                    st.session_state['carrello'] = [] # Azzera il carrello dopo la trasmissione
         else:
             st.info("La distinta d'ordine è attualmente vuota. Seleziona i prodotti in alto per iniziare.")
 
