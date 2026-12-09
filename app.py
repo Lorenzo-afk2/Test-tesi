@@ -479,14 +479,18 @@ if st.session_state['mostra_carrello']:
 elif pagina_selezionata == "📋 Inventario":
     st.title("📋 Inventario di Magazzino")
     st.markdown("Visualizza, cerca e aggiorna le giacenze attuali in tempo reale.")
-    
+
+    # Barra di ricerca rapida posizionata nella parte sinistra della schermata 
     col_search, _ = st.columns([1.5, 3])
     with col_search:
         ricerca = st.text_input("🔍 Cerca prodotto nell'inventario...")
 
+    # Modalità ricerca: filtra gli articoli in tutti i reparti 
     if ricerca:
         st.markdown("#### Risultati della Ricerca")
         trovati = 0
+
+        # Scorre i DataFrame di ciascun reparto e cerca corrispondeze ignorando maiuscole/minuscole 
         for reparto, df_rep in st.session_state['inventario'].items():
             mask = df_rep['Prodotto'].str.contains(ricerca, case=False, na=False)
             df_filtrato = df_rep[mask]
@@ -494,16 +498,19 @@ elif pagina_selezionata == "📋 Inventario":
                 trovati += len(df_filtrato)
                 st.markdown(f"**{reparto}**")
                 st.dataframe(df_filtrato, use_container_width=True, hide_index=True)
-        
+
+        # Mostra il conteggio dei risultati trovati oppure un avviso se la ricerca è vuota
         if trovati == 0:
             st.warning("Nessun prodotto trovato con questo nome.")
         else:
             st.info(f"Trovati {trovati} prodotti. (Cancella il testo dalla barra per tornare a modificare l'inventario).")
-    
+
+    # Modalità gestione completa: tabelle modificabili divise per reparto 
     else:
         st.markdown("**Fai doppio clic sulle celle per modificare Scatole, Interni o lo Stato.**")
         tab1, tab2, tab3, tab4 = st.tabs(["❄️ Congelato", "🥬 Fresco", "📦 Secco", "🧹 Operativo"])
-        
+
+        # Regole di validazione per le colonne (nome bloccato, numeri >=0, stato da elenco fisso)
         configurazione_colonne = {
             "Prodotto": st.column_config.TextColumn("Nome Prodotto", disabled=True),
             "Scatole": st.column_config.NumberColumn("Scatole", min_value=0, step=1),
@@ -511,6 +518,7 @@ elif pagina_selezionata == "📋 Inventario":
             "Stato": st.column_config.SelectboxColumn("Stato", options=["🟢 Regolare", "🟡 Attenzione", "🔴 Critico"], required=True)
         }
 
+        # Tabelle interattive: ogni modifica aggiorna direttamente il DataFrame in session_state
         with tab1:
             st.session_state['inventario']["❄️ Congelato"] = st.data_editor(st.session_state['inventario']["❄️ Congelato"], use_container_width=True, hide_index=True, column_config=configurazione_colonne, key="edit_congelato")
         with tab2:
@@ -521,7 +529,8 @@ elif pagina_selezionata == "📋 Inventario":
             st.session_state['inventario']["🧹 Operativo"] = st.data_editor(st.session_state['inventario']["🧹 Operativo"], use_container_width=True, hide_index=True, column_config=configurazione_colonne, key="edit_operativo")
             
         st.markdown("<br>", unsafe_allow_html=True)
-        
+
+        # Pulsantiera operazioni: aggiunta articolo, rimozione articolo e conferma salvataggio
         col_btn_add, col_btn_del, col_btn_save, _ = st.columns([1.2, 1.2, 1.5, 1.5])
         
         with col_btn_add:
@@ -534,6 +543,7 @@ elif pagina_selezionata == "📋 Inventario":
             if st.button("💾 SALVA MODIFICHE", type="primary"):
                 st.success("✅ Database inventario aggiornato con successo sui server centrali.")
 
+        # Pannello inserimento nuovo articolo
         if st.session_state.get('mostra_add_prodotto', False):
             st.markdown("---")
             col_form, _ = st.columns([2, 3])
@@ -550,9 +560,11 @@ elif pagina_selezionata == "📋 Inventario":
                 
                 st.markdown("<br>", unsafe_allow_html=True)
                 if st.button("AGGIUNGI AL DATABASE"):
+                    # Verifica che il nome inserito non sia vuoto o composto solo da spazi
                     if nuovo_nome.strip() == "":
                         st.error("Inserisci il nome del prodotto.")
                     else:
+                        # Crea una nuova riga con stato iniziale Regolare e lo accoda al reparrto scelto
                         nuova_riga = pd.DataFrame({
                             "Prodotto": [nuovo_nome],
                             "Scatole": [nuove_scatole],
@@ -562,8 +574,9 @@ elif pagina_selezionata == "📋 Inventario":
                         st.session_state['inventario'][nuovo_reparto] = pd.concat([st.session_state['inventario'][nuovo_reparto], nuova_riga], ignore_index=True)
                         st.success("✅ Prodotto aggiunto. Ricorda di salvare le modifiche.")
                         st.session_state['mostra_add_prodotto'] = False
-                        st.rerun()
+                        st.rerun() # Richiude il pannello e aggiorna subito la tabella
 
+        # Pannello cancellzione articolo
         if st.session_state.get('mostra_del_prodotto', False):
             st.markdown("---")
             col_form_del, _ = st.columns([2, 3])
@@ -576,6 +589,7 @@ elif pagina_selezionata == "📋 Inventario":
                     prod_da_cancellare = st.selectbox("2. Seleziona Prodotto da rimuovere", lista_prodotti, key="del_nome")
                     st.markdown("<br>", unsafe_allow_html=True)
                     if st.button("CONFERMA CANCELLAZIONE"):
+                        # Rimuove la riga filtrando il DataFrame e rigenera gli indici progressivi
                         df_temp = st.session_state['inventario'][rep_da_cancellare]
                         df_temp = df_temp[df_temp['Prodotto'] != prod_da_cancellare].reset_index(drop=True)
                         st.session_state['inventario'][rep_da_cancellare] = df_temp
