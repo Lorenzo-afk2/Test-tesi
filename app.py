@@ -156,21 +156,30 @@ range_consumi = {
     "Filtri friggitrici": (5, 10), "Guanti in nitrile": (2, 5), "Sgrassatore Superfici": (1, 7), "Sgrassatore Pavimenti": (2, 6), "Stracci Banda Rossa": (3, 8)
 }
 
-@st.cache_data 
+# Funzione di simulazione storico vendite
+@st.cache_data  # salva il risultato in cache per evitare ricalcoli a ogni interazione
 def genera_database_simulato(nome_prodotto):
+    # Genera un DataFrame con 3 anni di consumi giornalieri simulati per il prodotto scelto
+    # Crea un calendario di 1.095 giorni / 3 anni fino alla data odierna
     date_storiche = pd.date_range(end=pd.Timestamp.today(), periods=1095, freq="D")
+
+    # Fissa un seed legato al nome del prodotto per ottenere dati sempre riproducibili
     np.random.seed(len(nome_prodotto) * 42) 
-    
+
+    # Recupera ilrange di consumo giornaliero, predefinito 10-20 scatole se assente
     min_val, max_val = range_consumi.get(nome_prodotto, (10, 20))
     media = (min_val + max_val) / 2
     deviazione = (max_val - min_val) / 4 
-    
+
+    # Simula la domanda giornaliera tramite una distribuzione normale
     vendite = np.random.normal(loc=media, scale=deviazione, size=len(date_storiche))
-    
+
+    # Organizza date e domanda in un DataFrame e applica la stagionalità del fine settimana, +40%
     df = pd.DataFrame({'Data': date_storiche, 'Domanda_Scatole': vendite})
     df['Giorno_Num'] = df['Data'].dt.dayofweek 
     df.loc[df['Giorno_Num'] >= 5, 'Domanda_Scatole'] *= 1.40 
-    
+
+    # Arrotonda a numeri interi e mantiene i valori entro limiti realistici
     df['Domanda_Scatole'] = np.maximum(df['Domanda_Scatole'].round(), min_val).astype(int)
     max_weekend = int(max_val * 1.40)
     df['Domanda_Scatole'] = np.minimum(df['Domanda_Scatole'], max_weekend)
