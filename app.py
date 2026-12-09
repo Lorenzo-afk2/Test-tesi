@@ -124,7 +124,7 @@ if not st.session_state['autenticato']:
     st.stop() 
 
 # 3. DATI IN MEMORIA E RANGE DI CONSUMO
-# Catalogo completto degli articoli suddivisi per reparto
+# Catalogo completo degli articoli suddivisi per reparto
 catalogo_prodotti = {
     "❄️ Congelato": ["Hamburger di Manzo 4:1", "Hamburger di Manzo 7:1", "Hamburger di manzo 10:1", "Mc Fries", "McNugget di pollo"],
     "🥬 Fresco": ["Insalata Iceberg", "Insalata Batavia", "Mela", "Ananas", "Actimel"],
@@ -132,7 +132,7 @@ catalogo_prodotti = {
     "🧹 Operativo": ["Filtri friggitrici", "Guanti in nitrile", "Sgrassatore Superfici", "Sgrassatore Pavimenti", "Stracci Banda Rossa"]
 }
 
-# Listino prezzi unitari per singola scatola in euro, raggruppati per reparto
+# Listino prezzi unitari per singola scatola in €, raggruppati per reparto
 prezzi_prodotti = {
     # Congelato
     "Hamburger di Manzo 4:1": 70.00, "Hamburger di Manzo 7:1": 80.00, "Hamburger di manzo 10:1": 85.00, "Mc Fries": 50.00, "McNugget di pollo": 55.00,
@@ -166,7 +166,7 @@ def genera_database_simulato(nome_prodotto):
     # Fissa un seed legato al nome del prodotto per ottenere dati sempre riproducibili
     np.random.seed(len(nome_prodotto) * 42) 
 
-    # Recupera ilrange di consumo giornaliero, predefinito 10-20 scatole se assente
+    # Recupera il range di consumo giornaliero, predefinito 10-20 scatole se assente
     min_val, max_val = range_consumi.get(nome_prodotto, (10, 20))
     media = (min_val + max_val) / 2
     deviazione = (max_val - min_val) / 4 
@@ -325,7 +325,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     scorta_sicurezza = z * input_sigma * math.sqrt(input_L)
     rop = (input_d * input_L) + scorta_sicurezza
 
-    # Converte il rischio scarto (%) in costo unitario in euro e lo somma al costo di mantenimento (H)
+    # Converte il rischio scarto (%) in costo unitario in € e lo somma al costo di mantenimento (H)
     valore_spoilage_euro = prezzo_base * (input_spoilage_perc / 100.0)
     H_totale = input_H + valore_spoilage_euro
 
@@ -335,7 +335,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     else:
         eoq_teorico = 0
 
-    # Verifica se i giorni di copertura dell'EOQ superanola scadenza massima (Shelf Life) 
+    # Verifica se i giorni di copertura dell'EOQ superano la scadenza massima (Shelf Life) 
     giorni_copertura_eoq = eoq_teorico / input_d if input_d > 0 else 0
     vincolo_applicato = False
 
@@ -418,7 +418,7 @@ if st.session_state['mostra_carrello']:
         st.markdown("---")
         st.markdown("## Riepilogo Ordine in Corso")
 
-        # Verifica che il carrello contenga almeno un articlo prima di generare la tabella
+        # Verifica che il carrello contenga almeno un articolo prima di generare la tabella
         if len(st.session_state['carrello']) > 0:
 
             # Intestazione della tabella riepilogativa suddivisa in 6 colonne proporzionate
@@ -444,7 +444,7 @@ if st.session_state['mostra_carrello']:
                 with c6:
                     if st.button("🗑️ Rimuovi", key=f"del_cart_row_{i}"):
                         st.session_state['carrello'].pop(i)
-                        st.rerun() # Ricarica subitto la pagina per aggiornare tabella e totale
+                        st.rerun() # Ricarica subito la pagina per aggiornare tabella e totale
                 st.markdown("<hr style='margin-top: 0px; margin-bottom: 5px; border-color: #1a2533;'>", unsafe_allow_html=True)
 
             # Calcola il totale complessivo della distinta e lo mostra nel box riepilogativo
@@ -459,7 +459,7 @@ if st.session_state['mostra_carrello']:
 
             st.markdown("<br>", unsafe_allow_html=True)
 
-            # Pulsanti finali per svuotare la distinta o simulare l'invio dell'ordine
+            # Pulsanti finali per svuotare la distinta e simulare l'invio dell'ordine
             col_btn_clear, col_btn_submit = st.columns(2)
 
             with col_btn_clear:
@@ -490,7 +490,7 @@ elif pagina_selezionata == "📋 Inventario":
         st.markdown("#### Risultati della Ricerca")
         trovati = 0
 
-        # Scorre i DataFrame di ciascun reparto e cerca corrispondeze ignorando maiuscole/minuscole 
+        # Scorre i DataFrame di ciascun reparto e cerca corrispondenze ignorando maiuscole/minuscole 
         for reparto, df_rep in st.session_state['inventario'].items():
             mask = df_rep['Prodotto'].str.contains(ricerca, case=False, na=False)
             df_filtrato = df_rep[mask]
@@ -564,7 +564,7 @@ elif pagina_selezionata == "📋 Inventario":
                     if nuovo_nome.strip() == "":
                         st.error("Inserisci il nome del prodotto.")
                     else:
-                        # Crea una nuova riga con stato iniziale Regolare e lo accoda al reparrto scelto
+                        # Crea una nuova riga con stato iniziale Regolare e lo accoda al reparto scelto
                         nuova_riga = pd.DataFrame({
                             "Prodotto": [nuovo_nome],
                             "Scatole": [nuove_scatole],
@@ -576,7 +576,7 @@ elif pagina_selezionata == "📋 Inventario":
                         st.session_state['mostra_add_prodotto'] = False
                         st.rerun() # Richiude il pannello e aggiorna subito la tabella
 
-        # Pannello cancellzione articolo
+        # Pannello cancellazione articolo
         if st.session_state.get('mostra_del_prodotto', False):
             st.markdown("---")
             col_form_del, _ = st.columns([2, 3])
