@@ -6,7 +6,7 @@ footer {visibility: hidden !important;}     /* Nasconde la scritta "made with st
 .stDeployButton {display: none !important;}  /* Elimina il pulsante "Deploy" in alto a destra */
 
  /* Queste regole agiscono sulla barra superiore di streamlit, 
-   elimina lo sfondo opaco e porta l'intestazione sul livello più alto della pagina, 
+   eliminano lo sfondo opaco e portano l'intestazione sul livello più alto della pagina, 
    evitando che altri elementi vadano a finire sopra il pulsante della sidebar */
 [data-testid="stHeader"] {     
     background-color: transparent !important; 
@@ -136,7 +136,7 @@ spaziatura interna dedicata, bordo sinistro grigio e margine verticale */
                padding: 15px !important; border-left: 5px solid #7b8898 !important; 
                margin: 5px 0px !important; }
 
-/* Titolo del contenitore; carattere 13 px, scritto in grassetto, tutto maiuscolo
+/* Titolo del contenitore: carattere 13 px, scritto in grassetto, tutto maiuscolo
 e di colore grigio con un margine inferiore */
 .contract-title { font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; 
                  color: #4a5568 !important; margin-bottom: 5px !important; }
@@ -173,7 +173,7 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
 }
 
 
-/* STILE EXPANDER (MENU' A COMPARSA) E CARRELLO
+/* STILE EXPANDER (MENÙ A COMPARSA) E CARRELLO
 Riquadro del totale carrello: sfondo blu scuro, angoli arrotondati, spaziatura interna dedicata,
 bordo sinistro verde, margine verticale, layout flexbox */
 .cart-total-box {
@@ -189,8 +189,8 @@ bordo sinistro verde, margine verticale, layout flexbox */
 /* Valore numerico del totale carrello: verde, carattere 28 px e spessore massimo */
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
-/* STILE EXPANDER (MENU' A COMPARSA)
-Contenitore del menù a comparsa: sfondo bianco, angoli arrotondati e bordo grigio chiaro*/
+/* STILE EXPANDER (MENÙ A COMPARSA)
+Contenitore del menÙ a comparsa: sfondo bianco, angoli arrotondati e bordo grigio chiaro*/
 [data-testid="stExpander"] { 
     background-color: white !important; 
     border-radius: 8px !important; 
@@ -204,7 +204,7 @@ Contenitore del menù a comparsa: sfondo bianco, angoli arrotondati e bordo grig
     color: #1a2533 !important; 
 }
 
-/* Forza il blu scuro per tutti i testi dentro il menù a scomparsa quando è aperto */
+/* Forza il blu scuro per tutti i testi dentro il menù a comparsa quando è aperto */
 [data-testid="stExpanderDetails"] p, 
 [data-testid="stExpanderDetails"] span, 
 [data-testid="stExpanderDetails"] strong, 
