@@ -564,7 +564,7 @@ elif pagina_selezionata == "📋 Inventario":
                     if nuovo_nome.strip() == "":
                         st.error("Inserisci il nome del prodotto.")
                     else:
-                        # Crea una nuova riga con stato iniziale Regolare e lo accoda al reparto scelto
+                        # Crea una nuova riga con stato iniziale Regolare e la accoda al reparto scelto
                         nuova_riga = pd.DataFrame({
                             "Prodotto": [nuovo_nome],
                             "Scatole": [nuove_scatole],
