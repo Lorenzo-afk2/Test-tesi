@@ -4,12 +4,13 @@ elementi come marchi, menù tecnici e barra superiore. */
 #MainMenu {visibility: hidden !important;}  /* Nasconde il menù a tre puntini */
 footer {visibility: hidden !important;}     /* Nasconde la scritta "made with streamlit" in fondo alla schermata */
 .stDeployButton {display: none !important;}  /* Elimina il pulsante "Deploy" in alto a destra */
+
+ /* Queste regole agiscono sulla barra superiore di streamlit, 
+   elimina lo sfondo opaco e porta l'intestazione sul livello più alto della pagina, 
+   evitando che altri elementi vadano a finire sopra il pulsante della sidebar */
 [data-testid="stHeader"] {     
     background-color: transparent !important; 
     z-index: 99999 !important;
-    /* Queste tre righe di codice agiscono sulla barra superiore di streamlit, 
-   elimina lo sfondo opaco e porta l'intestazione sul livello più alto della pagina, 
-   evitando che altri elementi vadano a finire sopra il pulsante della sidebar */
 }
 
 /* Impedisce a Streamlit di nascondere il pulsante per aprire e chiudere la sidebar */
@@ -32,8 +33,8 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { display: none !important; }
     color: #ffffff !important;
     font-family: 'Segoe UI', Arial, sans-serif !important;
 }
-h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 /* I tre livelli di titoli di streamlit assumono il colore bianco, vengono impostati con un grassetto marcato */
+h1, h2, h3 { color: #ffffff !important; font-weight: 800 !important;}
 
 
 /* SCHERMATA DI LOGIN */
@@ -105,6 +106,7 @@ bordo superiore rosso e testo centrato */
 
 /* Testo inferiore della scheda KPI: blu-grigio scuro, carattere 12 px e scritto in corsivo */
 .kpi-dettaglio { color: #2c3e50 !important; font-size: 12px !important; font-style: italic !important; }
+/* Grassetto del testo inferiore in blu scuro */
 .kpi-dettaglio b { color: #1a2533 !important; }
 
 /* Riquadro metriche: sfondo blu, angoli arrotondati, spaziatura interna e margini dedicati,
@@ -123,7 +125,7 @@ e margine verticale */
 .metric-value { color: #ffc107 !important; font-size: 34px !important; font-weight: 900 !important; 
                margin: 8px 0px !important; } 
 
-/* Sottotilo del riquadro delle metriche: testo bianco, carattere 12 px e scritto in corsivo */
+/* Sottotitolo del riquadro delle metriche: testo bianco, carattere 12 px e scritto in corsivo */
 .metric-subtitle { color: white !important; font-size: 12px !important; font-style: italic !important; }
 
 
@@ -134,7 +136,7 @@ spaziatura interna dedicata, bordo sinistro grigio e margine verticale */
                padding: 15px !important; border-left: 5px solid #7b8898 !important; 
                margin: 5px 0px !important; }
 
-/* Titolo del contenitore; carattere 13 px, scritto in grassetto,tutto maiuscolo
+/* Titolo del contenitore; carattere 13 px, scritto in grassetto, tutto maiuscolo
 e di colore grigio con un margine inferiore */
 .contract-title { font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; 
                  color: #4a5568 !important; margin-bottom: 5px !important; }
@@ -144,9 +146,9 @@ e di colore grigio con un margine inferiore */
 
 
 /* STILI GLOBALI BOTTONI APP PRINCIPALE
-Pulsante standard: sfondo bianco, testo blu scuro con carattere 12 px,
+Pulsante standard: sfondo bianco, testo blu scuro con carattere 15 px,
 scritto in grassetto e con una spaziatura interna dedicata, bordo grigio,
-angoli arrotondati e transazione fluida. 
+angoli arrotondati e transizione fluida. 
 Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel contenitore */
 .stButton > button { 
     background-color: #ffffff !important; color: #1a2533 !important; border-radius: 6px !important; 
@@ -171,7 +173,7 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
 }
 
 
-/* STILE EXPANDER (MENU A COMPARSA) E CARRELLO
+/* STILE EXPANDER (MENU' A COMPARSA) E CARRELLO
 Riquadro del totale carrello: sfondo blu scuro, angoli arrotondati, spaziatura interna dedicata,
 bordo sinistro verde, margine verticale, layout flexbox */
 .cart-total-box {
@@ -187,15 +189,15 @@ bordo sinistro verde, margine verticale, layout flexbox */
 /* Valore numerico del totale carrello: verde, carattere 28 px e spessore massimo */
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
-/* Stile dell'Expander (Il menu apribile)
-Contenitore del menù a scomparsa: sfondo bianco, angoli arrotondati e bordo grigio scuro */
+/* STILE EXPANDER (MENU' A COMPARSA)
+Contenitore del menù a comparsa: sfondo bianco, angoli arrotondati e bordo grigio chiaro*/
 [data-testid="stExpander"] { 
     background-color: white !important; 
     border-radius: 8px !important; 
     border: 1px solid #cbd5e1 !important; 
 }
 
-/* Titolo intestazione menù a scomparsa: grassetto, carattere 16 px e blu scuro */
+/* Titolo intestazione menù a comparsa: grassetto, carattere 16 px e blu scuro */
 [data-testid="stExpander"] summary p { 
     font-weight: bold !important; 
     font-size: 16px !important; 
@@ -219,7 +221,7 @@ Titolo principale della sidebar: carattere 30 px, spessore massimo e margine inf
 
 /* Pulsante nella sidebar: sfondo blu scuro, testo bianco, carattere 16 px,
 scritto in grassetto, bordo rosso, angoli arrotondati, spaziatura interna dedicata,
-larghezza al 100% e transazione fluida */
+larghezza al 100% e transizione fluida */
 [data-testid="stSidebar"] .stButton > button { background-color: #1a2533 !important; color: #ffffff !important; 
                                               border: 2px solid #DA291C !important; border-radius: 8px !important; 
                                               padding: 12px 15px !important; font-size: 16px !important; 
