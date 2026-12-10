@@ -32,9 +32,9 @@ if 'mostra_add_prodotto' not in st.session_state:
 if 'mostra_del_prodotto' not in st.session_state:
     st.session_state['mostra_del_prodotto'] = False        # Visibilità del modulo eliminazione prodotto
 
-# Funzioni di callback, collegati ai relativi pulsanti tramite il parametro on_click
+# Funzioni di callback, collegate ai relativi pulsanti tramite il parametro on_click
 def toggle_carrello():
-    # Apre o chiude il pannello di rieilogo del carrello
+    # Apre o chiude il pannello di riepilogo del carrello
     st.session_state['mostra_carrello'] = not st.session_state['mostra_carrello']
 
 def toggle_add_prodotto():
@@ -43,7 +43,7 @@ def toggle_add_prodotto():
     st.session_state['mostra_del_prodotto'] = False
 
 def toggle_del_prodotto():
-    # Apre o chiude il pannello di cancellazione e chiude automaticamenrte quello di inserimento
+    # Apre o chiude il pannello di cancellazione e chiude automaticamente quello di inserimento
     st.session_state['mostra_del_prodotto'] = not st.session_state['mostra_del_prodotto']
     st.session_state['mostra_add_prodotto'] = False
 
@@ -83,7 +83,7 @@ if 'inventario' not in st.session_state:
     }
 
 # Schermata LOGIN
-# Mostra il modulo di autenticazione solo finchè l'utente non ha effettuato l'accesso
+# Mostra il modulo di autenticazione solo finché l'utente non ha effettuato l'accesso
 if not st.session_state['autenticato']:
     st.markdown("<br><br>", unsafe_allow_html=True)
 
@@ -120,7 +120,7 @@ if not st.session_state['autenticato']:
             else:
                 st.error("❌ Credenziali errate. Riprova.")
 
-    # Blocca l'esecuzione del resto del codice finchè non vengono inserite le credenziali corrette
+    # Blocca l'esecuzione del resto del codice finché non vengono inserite le credenziali corrette
     st.stop() 
 
 # 3. DATI IN MEMORIA E RANGE DI CONSUMO
@@ -209,7 +209,7 @@ if pagina_selezionata == "🏠 Home Page":
     st.markdown("#### Benvenuto nel sistema di gestione logistica. Seleziona un modulo dal menu laterale per iniziare.")
     st.markdown("---")
     
-    # Calcola il livello di servizio medio dagli articoli pesenti nel carrello
+    # Calcola il livello di servizio medio dagli articoli presenti nel carrello
     # se il carrello è vuoto, imposta il valore standard predefinito del 95.0%
     if len(st.session_state['carrello']) > 0:
         livelli_salvati = [item.get("Livello_Servizio", 95) for item in st.session_state['carrello']]
@@ -219,7 +219,7 @@ if pagina_selezionata == "🏠 Home Page":
 
     st.subheader("Stato Operativo Ristorante")
     
-    # Centra la schda KPI usando tre colonne uguali, laterali vuote e KPI al centro
+    # Centra la scheda KPI usando tre colonne uguali, laterali vuote e KPI al centro
     col_vuota_sx, col_centro, col_vuota_dx = st.columns([1, 1, 1])
     
     with col_centro:
@@ -240,7 +240,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
     L = 3.0  # Lead Time di consegna del fornitore (giorni)
     costo_ordine = 50.0 # Costo fisso trasporto per singolo ordine in euro
 
-    # 0. Parametri contrattuali bloccati, riquadro richiudibile in cima
+    # 6.0 Parametri contrattuali bloccati, riquadro richiudibile in cima
     with st.expander("📊 Parametri Logistici (Bloccati da Direzione)", expanded=False):
         col_c1, col_c2 = st.columns(2)
         with col_c1:
@@ -313,7 +313,7 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
             shelf_life_default = 5 if reparto_scelto == "🥬 Fresco" else 90
             input_shelf_life = st.number_input("Scadenza Massima [Giorni]", value=int(shelf_life_default), step=1)
         else:
-            input_shelf_life = 99999 # valore fittizzio per disattivare il vincolo sui non deperibili
+            input_shelf_life = 99999 # valore fittizio per disattivare il vincolo sui non deperibili
 
 
     #6.4. Calcoli algoritmo EOQ & ROP con vincolo di SHELF LIFE
@@ -412,9 +412,9 @@ elif pagina_selezionata == "📦 Compilazione Ordine":
         st.button("RIEPILOGO ORDINE E CARRELLO", on_click=toggle_carrello)
 
 
-#7. Riepilogo carrello e gestione trasmissione ordine
-# Mostra la distinta solo quando il flag di visibilità in sessione è attivo
-if st.session_state['mostra_carrello']:
+    #6.7 Riepilogo carrello e gestione trasmissione ordine
+    # Mostra la distinta solo quando il flag di visibilità in sessione è attivo
+    if st.session_state['mostra_carrello']:
         st.markdown("---")
         st.markdown("## Riepilogo Ordine in Corso")
 
