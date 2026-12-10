@@ -139,7 +139,7 @@ e di colore grigio con un margine inferiore */
 .contract-title { font-size: 13px !important; font-weight: bold !important; text-transform: uppercase !important; 
                  color: #4a5568 !important; margin-bottom: 5px !important; }
 
-/* Valore numerico/testuale del parametro: carattere 22 px, spessore massimo e scritto in blu scuro */
+/* Valore numerico o testuale del parametro: carattere 22 px, spessore massimo e scritto in blu scuro */
 .contract-value { font-size: 22px !important; font-weight: 900 !important; color: #1a2533 !important; }
 
 
@@ -154,7 +154,7 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
     width: 100% !important; border: 1px solid #cbd5e1 !important; transition: all 0.2s ease !important; 
 }
 
-/* Al passaggio del mouse. pulsante standard: bordo e testo blu, sfondo grigio e sollevamento verticale di 2 px */
+/* Al passaggio del mouse, pulsante standard: bordo e testo blu, sfondo grigio e sollevamento verticale di 2 px */
 .stButton > button:hover { 
     border-color: #003366 !important; color: #003366 !important; 
     background-color: #f1f5f9 !important; transform: translateY(-2px) !important; 
@@ -165,7 +165,7 @@ Larghezza 100%, il bottone occupa tutto lo spazio orizzontale disponibile nel co
     background-color: #003366 !important; color: #ffffff !important; border: 2px solid #003366 !important; 
 }
 
-/* Al passaggio del mouse. pulsante principale: scurisce lo sfondo, testo e bordo bianco */
+/* Al passaggio del mouse, pulsante principale: scurisce lo sfondo, testo e bordo bianco */
 .stButton > button[kind="primary"]:hover { 
     background-color: #002244 !important; color: #ffffff !important; border-color: #ffffff !important; 
 }
