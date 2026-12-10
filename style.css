@@ -190,7 +190,7 @@ bordo sinistro verde, margine verticale, layout flexbox */
 .cart-total-value { color: #76c04f !important; font-size: 28px !important; font-weight: 900 !important; }
 
 /* STILE EXPANDER (MENÙ A COMPARSA)
-Contenitore del menÙ a comparsa: sfondo bianco, angoli arrotondati e bordo grigio chiaro*/
+Contenitore del menù a comparsa: sfondo bianco, angoli arrotondati e bordo grigio chiaro*/
 [data-testid="stExpander"] { 
     background-color: white !important; 
     border-radius: 8px !important; 
